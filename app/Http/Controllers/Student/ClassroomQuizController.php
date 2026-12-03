@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Gate;
 
 class ClassroomQuizController extends Controller
 {
-    /** Menampilkan lembar pengerjaan kuis kelas dengan soal aktual dari database */
+    /** Menampilkan halaman detail & persiapan sebelum pelajar mulai mengerjakan kuis */
     public function show(ClassroomQuiz $quiz)
     {
         Gate::authorize('view', $quiz);
@@ -23,8 +23,8 @@ class ClassroomQuizController extends Controller
         $classroom = $post?->classroom;
         $quizSet   = $quiz->quizSet;
 
-        // Ambil riwayat percobaan siswa jika ada
-        $existingAttempt = QuizAttempt::query()
+        // Ambil seluruh riwayat percobaan siswa untuk kuis ini
+        $attempts = QuizAttempt::query()
             ->where(function($q) use ($quiz) {
                 $q->where('quiz_id', $quiz->id);
                 if (!empty($quiz->quiz_master_id)) {
@@ -36,12 +36,61 @@ class ClassroomQuizController extends Controller
                   ->orWhere('student_id', Auth::id());
             })
             ->latest('id')
-            ->first();
+            ->get();
 
-        // 1. Cek jika batas pengisian adalah 1x saja dan siswa sudah pernah mengisi
-        if ((int)$quiz->max_attempts === 1 && $existingAttempt) {
+        $existingAttempt = $attempts->first();
+        $questionsCount  = $quiz->getQuestionsList()->count();
+        $isOverdue       = $quiz->due_date && now()->greaterThan($quiz->due_date);
+        $isSingleOnly    = ((int)$quiz->max_attempts === 1);
+        $hasReachedLimit = ($isSingleOnly && $existingAttempt !== null)
+            || ($quiz->max_attempts > 1 && $attempts->count() >= (int)$quiz->max_attempts);
+        $canAttempt      = !$isOverdue && !$hasReachedLimit && $questionsCount > 0;
+
+        return view('student.classroom.quiz_detail', compact(
+            'quiz',
+            'post',
+            'classroom',
+            'quizSet',
+            'attempts',
+            'existingAttempt',
+            'questionsCount',
+            'isOverdue',
+            'isSingleOnly',
+            'hasReachedLimit',
+            'canAttempt'
+        ));
+    }
+
+    /** Menampilkan lembar pengerjaan kuis kelas dengan soal aktual dari database */
+    public function take(ClassroomQuiz $quiz)
+    {
+        Gate::authorize('view', $quiz);
+
+        $post      = $quiz->post;
+        $classroom = $post?->classroom;
+        $quizSet   = $quiz->quizSet;
+
+        // Ambil riwayat percobaan siswa jika ada
+        $attempts = QuizAttempt::query()
+            ->where(function($q) use ($quiz) {
+                $q->where('quiz_id', $quiz->id);
+                if (!empty($quiz->quiz_master_id)) {
+                    $q->orWhere('quiz_master_id', $quiz->quiz_master_id);
+                }
+            })
+            ->where(function($q) {
+                $q->where('user_id', Auth::id())
+                  ->orWhere('student_id', Auth::id());
+            })
+            ->latest('id')
+            ->get();
+
+        $existingAttempt = $attempts->first();
+
+        // 1. Cek jika batas pengisian sudah tercapai
+        if (((int)$quiz->max_attempts === 1 && $existingAttempt) || ($quiz->max_attempts > 1 && $attempts->count() >= (int)$quiz->max_attempts)) {
             return redirect()->route('student.classroom.quiz.result', [$quiz, $existingAttempt])
-                ->with('info', 'Anda telah menyelesaikan kuis ini.');
+                ->with('info', 'Anda telah menyelesaikan seluruh kesempatan pengerjaan kuis ini.');
         }
 
         // 2. Cek apakah batas waktu pengerjaan kuis telah berakhir
@@ -58,7 +107,10 @@ class ClassroomQuizController extends Controller
         // Ambil daftar soal pilihan ganda kuis
         $questions = $quiz->getQuestionsList();
 
-        return view('student.classroom.quiz_take', compact('quiz', 'post', 'classroom', 'quizSet', 'questions'));
+        return response()
+            ->view('student.classroom.quiz_take', compact('quiz', 'post', 'classroom', 'quizSet', 'questions'))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     }
 
     /** Memproses jawaban kuis siswa & menghitung nilai otomatis */
@@ -148,10 +200,8 @@ class ClassroomQuizController extends Controller
             ]);
         }
 
-        $post      = $quiz->post;
-        $classroom = $post?->classroom;
-
-        return view('student.classroom.quiz_result', compact('quiz', 'post', 'classroom', 'attempt'));
+        return redirect()->route('student.classroom.quiz.result', [$quiz, $attempt])
+            ->with('success', 'Evaluasi / Kuis berhasil dikumpulkan!');
     }
 
     /** Menampilkan halaman preview hasil kuis yang sudah pernah dikerjakan */

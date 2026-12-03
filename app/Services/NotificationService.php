@@ -19,7 +19,8 @@ class NotificationService
      */
     public static function getForUser(?User $user): Collection
     {
-        if (!$user) {
+        // Fitur notifikasi hanya aktif untuk Admin (dihapus untuk Pelajar dan Pengajar)
+        if (!$user || !$user->isAdmin()) {
             return collect();
         }
 

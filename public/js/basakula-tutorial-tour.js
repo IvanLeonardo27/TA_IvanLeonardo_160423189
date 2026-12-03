@@ -1,18 +1,19 @@
 /**
- * BasaKula LMS - Interactive Tutorial Tour Engine (Driver.js v1.x)
- * Features auto-sidebar-opening on mobile/desktop, glowing spotlight beacon,
- * and exact visual location badges for Admin, Teacher (Pengajar), and Student (Pelajar).
+ * BasaKula LMS - Interactive Visual Spotlight Tutorial Tour Engine (Driver.js v1.3.x)
+ * Menyorot langsung tab sidebar, tombol aksi, dan bagian halaman dengan spotlight cutout,
+ * border menyala, serta panah penunjuk interaktif pada Desktop maupun Mobile.
  */
 
 window.BasaKulaTutorial = (function () {
     let driverObj = null;
+    let sidebarWasCollapsedDesktop = false;
 
     function isMobileScreen() {
         return window.innerWidth < 992;
     }
 
     function locBadge(locText) {
-        return `<div class="tour-loc-badge"><i class="fa-solid fa-location-dot me-1"></i> Lokasi: <b>${locText}</b></div>`;
+        return `<div class="tour-loc-badge"><i class="fa-solid fa-hand-pointer me-1"></i> Bagian: <b>${locText}</b></div>`;
     }
 
     function getStepsForRole(role) {
@@ -21,152 +22,174 @@ window.BasaKulaTutorial = (function () {
 
         if (r === 'admin') {
             return [
-                // 1. Mobile Hamburger Menu (Only on mobile)
                 {
                     element: '#sidebarCollapse',
+                    mobileOnly: true,
                     popover: {
-                        title: '📱 Menu Navigasi Utama',
-                        description: `${locBadge('Tombol ☰ di Navbar Kiri Atas')}Gunakan tombol menu ini untuk membuka atau menutup seluruh menu kendali BasaKula saat menggunakan perangkat HP atau tablet.`,
+                        title: '📱 Tombol Menu Navigasi',
+                        description: `${locBadge('Navbar Kiri Atas (☰)')}Tekan tombol garis tiga ini untuk membuka atau menutup daftar menu Admin di layar HP/tablet.`,
                         side: 'bottom',
                         align: 'start'
                     }
                 },
-                // 2. Sidebar Header
                 {
                     element: '[data-tour="sidebar-header"]',
                     popover: {
                         title: '🎓 Panel Administrator BasaKula',
-                        description: `${locBadge('Header Navigasi Sidebar')}Selamat datang di Pusat Pengelola BasaKula LMS! Mari ikuti panduan letak seluruh fitur navigasi admin berikut.`,
+                        description: `${locBadge('Logo & Header Sidebar')}Selamat datang di Panel Admin! Panduan ini akan menyorot langsung setiap tab menu dan tombol penting di layar Anda.`,
                         side: sidePos,
                         align: 'start'
                     }
                 },
-                // 3. Kelola Pengajar
+                {
+                    element: '[data-tour="sidebar-dashboard-admin"]',
+                    popover: {
+                        title: '🛡️ Tab Dashboard Admin',
+                        description: `${locBadge('Menu Sidebar • Dashboard Admin')}Klik tab yang disorot ini untuk melihat ringkasan statistik pengajar, pelajar, ruang kelas, dan aktivitas sistem.`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="sidebar-kelola-pengajar"]',
                     popover: {
-                        title: '👥 Kelola Data Pengajar (Guru)',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Klik menu ini untuk mendaftarkan akun guru baru, mereset password, mengedit profil, dan memantau status aktif akun guru.`,
+                        title: '👨‍🏫 Tab Kelola Pengajar',
+                        description: `${locBadge('Menu Sidebar • Kelola Pengajar')}Klik tab ini untuk mendaftarkan akun guru baru, mengedit data, mereset kata sandi, atau menonaktifkan akun pengajar.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 4. Kelola Pelajar
                 {
                     element: '[data-tour="sidebar-kelola-pelajar"]',
                     popover: {
-                        title: '🎓 Kelola Data Pelajar (Siswa)',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Manajemen siswa terpadu untuk memverifikasi NISN, mendaftarkan siswa baru, dan melihat kelas yang diikuti.`,
+                        title: '🎓 Tab Kelola Pelajar',
+                        description: `${locBadge('Menu Sidebar • Kelola Pelajar')}Klik tab ini untuk mengelola akun seluruh siswa, memverifikasi kode pelajar, serta memantau status aktif akun.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 5. Kelola Ruang Kelas
-                {
-                    element: '[data-tour="sidebar-kelola-kelas"]',
-                    popover: {
-                        title: '🏫 Kelola Seluruh Ruang Kelas',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Pantau dan kelola seluruh ruang kelas aktif yang dibuat oleh setiap pengajar di sistem BasaKula.`,
-                        side: sidePos,
-                        align: 'center'
-                    }
-                },
-                // 6. Audit Log
                 {
                     element: '[data-tour="sidebar-log-aktivitas"]',
                     popover: {
-                        title: '📜 Audit Log Aktivitas Sistem',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Rekam jejak audit trail seluruh aktivitas: riwayat login pengguna, pembuatan kelas, dan pengubahan data.`,
+                        title: '🕒 Tab Log Aktivitas',
+                        description: `${locBadge('Menu Sidebar • Log Aktivitas')}Klik tab ini untuk memeriksa riwayat login, aktivitas kelas, dan audit trail seluruh pengguna.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 7. Kalender Sistem
+                {
+                    element: '[data-tour="sidebar-kelola-kelas"]',
+                    popover: {
+                        title: '🏫 Tab Kelola Ruang Kelas',
+                        description: `${locBadge('Menu Sidebar • Kelola Ruang Kelas')}Klik tab ini untuk memantau, membuka, atau mengelola seluruh ruang kelas aktif di BasaKula.`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
+                {
+                    element: '[data-tour="sidebar-bank-soal"]',
+                    popover: {
+                        title: '📦 Tab Bank Soal',
+                        description: `${locBadge('Menu Sidebar • Bank Soal')}Klik tab ini untuk membuat dan mengelola koleksi butir soal evaluasi pilihan ganda.`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="sidebar-kalender"]',
                     popover: {
-                        title: '📅 Kalender Sistem',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Kalender penanggalan sistem BasaKula untuk navigasi tanggal dan bulan secara praktis tanpa pencatatan tugas atau materi.`,
+                        title: '📅 Tab Kalender Sistem',
+                        description: `${locBadge('Menu Sidebar • Kalender')}Klik tab ini untuk melihat penanggalan sistem, libur nasional, dan ekspor kalender PDF.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 7. Modul Aksara Jawa
                 {
                     element: '[data-tour="sidebar-aksara"]',
                     popover: {
-                        title: '📜 Modul Aksara Jawa',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Referensi lengkap 20 Aksara Carakan Nglegena, Pasangan, Sandhangan, dan Aksara Swara.`,
+                        title: '📜 Tab Aksara Jawa',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengelola materi 20 Aksara Nglegena, Pasangan, Sandhangan, dan Angka Jawa.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 8. Modul Macapat
                 {
                     element: '[data-tour="sidebar-macapat"]',
                     popover: {
-                        title: '🎵 Modul Tembang Macapat',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Referensi 10 Tembang Macapat, kaidah Guru Gatra/Wilangan/Lagu, serta pemutaran audio lirik tembang.`,
+                        title: '🎵 Tab Tembang Macapat',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengelola materi pupuh Macapat, aturan Guru Gatra/Wilangan/Lagu, dan audionya.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 9. Modul Wayang
                 {
                     element: '[data-tour="sidebar-wayang"]',
                     popover: {
-                        title: '🎭 Ensiklopedia Pewayangan',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Katalog tokoh wayang Jawa (Pandawa 5, Punakawan, Kurawa, dan Tokoh Wanita) lengkap dengan watak.`,
+                        title: '🎭 Tab Pewayangan',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengelola katalog tokoh wayang (Pandawa, Kurawa, Punakawan) beserta kisah dan gambarnya.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 10. Kamus Kosakata
+                {
+                    element: '[data-tour="sidebar-kawruh-basa"]',
+                    popover: {
+                        title: '📚 Tab Kawruh Basa',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengelola ungkapan Jawa seperti Paribasan, Bebasan, Saloka, dan Pepindhan.`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="sidebar-kamus"]',
                     popover: {
-                        title: '📖 Master Kosakata (Import CSV)',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Mengimpor ribuan kosakata Bahasa Jawa secara massal via CSV serta memverifikasi padanan kata Ngoko/Krama.`,
+                        title: '📖 Tab Kamus Kosakata',
+                        description: `${locBadge('Menu Sidebar • Kamus Kosakata')}Klik tab ini untuk menambah, mengubah, atau mencari padanan kosakata Indonesia, Ngoko, dan Krama.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 11. Translator Jawa
                 {
                     element: '[data-tour="sidebar-translator"]',
                     popover: {
-                        title: '🔤 Translator Jawa Otomatis',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Penerjemah cepat dari Bahasa Indonesia ke Bahasa Jawa Ngoko dan Krama.`,
+                        title: '🔤 Tab Translator Jawa',
+                        description: `${locBadge('Menu Sidebar • Translator Jawa')}Klik tab ini untuk menerjemahkan teks Indonesia ke Jawa Ngoko atau Krama Halus secara instan.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 12. Dashboard Quick Button: Tambah Pengajar (jika ada di halaman)
+                {
+                    element: '[data-tour="sidebar-user-profile"]',
+                    popover: {
+                        title: '👤 Menu Profil & Logout',
+                        description: `${locBadge('Sidebar Bawah • Akun Admin')}Klik bagian akun ini untuk mengubah profil/kata sandi atau keluar (Logout) dari sistem.`,
+                        side: sidePos,
+                        align: 'end'
+                    }
+                },
                 {
                     element: '[data-tour="admin-btn-tambah-pengajar"]',
                     popover: {
-                        title: '⚡ Tombol Pintas Tambah Pengajar',
-                        description: `${locBadge('Banner Dashboard Utama')}Selain dari menu samping, Anda juga dapat mendaftarkan akun pengajar baru langsung melalui tombol pintas di dashboard ini.`,
+                        title: '⚡ Tombol Tambah Pengajar',
+                        description: `${locBadge('Tombol Aksi di Halaman')}Tekan tombol ini untuk langsung membuka formulir pendaftaran akun Pengajar baru.`,
                         side: 'bottom',
                         align: 'start'
                     }
                 },
-                // 13. Dashboard Quick Button: Tambah Pelajar (jika ada di halaman)
                 {
                     element: '[data-tour="admin-btn-tambah-pelajar"]',
                     popover: {
-                        title: '⚡ Tombol Pintas Tambah Pelajar',
-                        description: `${locBadge('Banner Dashboard Utama')}Daftarkan akun siswa baru dengan cepat langsung dari tombol pintas di halaman dashboard ini.`,
+                        title: '⚡ Tombol Tambah Pelajar',
+                        description: `${locBadge('Tombol Aksi di Halaman')}Tekan tombol ini untuk langsung mendaftarkan akun Pelajar baru ke sistem.`,
                         side: 'bottom',
                         align: 'start'
                     }
                 },
-                // 14. Tutorial Navbar Trigger
                 {
                     element: '[data-tour="btn-tutorial-trigger"]',
                     popover: {
-                        title: '❓ Bantuan Kapan Saja',
-                        description: `${locBadge('Tombol di Navbar Kanan Atas')}Tekan tombol <b>Tutorial System</b> ini kapan saja jika Anda ingin memutar ulang panduan lokasi fitur BasaKula!`,
+                        title: '❓ Tombol Tutorial System',
+                        description: `${locBadge('Navbar Kanan Atas')}Tekan tombol <b>Tutorial System</b> ini kapan saja untuk memutar ulang panduan interaktif ini!`,
                         side: 'bottom',
                         align: 'end'
                     }
@@ -174,252 +197,354 @@ window.BasaKulaTutorial = (function () {
             ];
         } else if (r === 'teacher' || r === 'pengajar') {
             return [
-                // 1. Mobile Hamburger Menu
                 {
                     element: '#sidebarCollapse',
+                    mobileOnly: true,
                     popover: {
-                        title: '📱 Menu Navigasi Pengajar',
-                        description: `${locBadge('Tombol ☰ di Navbar Kiri Atas')}Tekan tombol menu ini untuk membuka dan menutup navigasi pembelajaran saat memakai perangkat HP.`,
+                        title: '📱 Tombol Menu Pengajar',
+                        description: `${locBadge('Navbar Kiri Atas (☰)')}Tekan tombol garis tiga ini untuk membuka dan menutup menu navigasi Pengajar pada layar HP/tablet.`,
                         side: 'bottom',
                         align: 'start'
                     }
                 },
-                // 2. Sidebar Header
                 {
                     element: '[data-tour="sidebar-header"]',
                     popover: {
                         title: '🎓 Ruang Pengajar BasaKula',
-                        description: `${locBadge('Header Navigasi Sidebar')}Sugeng rawuh! Mari kenali letak menu pembelajaran untuk mengelola ruang kelas, materi, dan siswa Anda.`,
+                        description: `${locBadge('Logo & Header Sidebar')}Sugeng rawuh! Panduan ini akan menyorot langsung letak setiap tab menu dan tombol utama untuk mengelola kelas Anda.`,
                         side: sidePos,
                         align: 'start'
                     }
                 },
-                // 3. Kelola Kelas
                 {
                     element: '[data-tour="sidebar-kelola-kelas"]',
                     popover: {
-                        title: '👥 Kelola Ruang Kelas',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Masuk ke ruang kelas yang Anda ampu, bagikan materi, buat tugas atau kuis, dan periksa hasil belajar siswa.`,
+                        title: '🏫 Tab Kelola Kelas',
+                        description: `${locBadge('Menu Sidebar • Kelola Kelas')}Klik tab ini untuk membuka kelas yang Anda ampu, mengatur minggu pertemuan, materi, tugas, kuis, dan anggota siswa.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 4. Buat Kelas Baru
                 {
                     element: '[data-tour="sidebar-buat-kelas"]',
                     popover: {
-                        title: '➕ Buat Ruang Kelas Baru',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Buat ruang kelas baru untuk siswa Anda lengkap dengan banner dan ikon visual yang menarik.`,
+                        title: '➕ Tab Buat Kelas Baru',
+                        description: `${locBadge('Menu Sidebar • Buat Kelas Baru')}Klik tab ini untuk membuat ruang kelas baru beserta kode unik yang dapat dibagikan ke pelajar.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 5. Kalender
+                {
+                    element: '[data-tour="sidebar-bank-soal"]',
+                    popover: {
+                        title: '📦 Tab Bank Soal',
+                        description: `${locBadge('Menu Sidebar • Bank Soal')}Klik tab ini untuk membuat dan menyimpan kumpulan soal kuis yang bisa dipakai ulang di berbagai kelas.`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="sidebar-kalender"]',
                     popover: {
-                        title: '📅 Kalender Pembelajaran',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Pantau agenda mingguan, jadwal kuis, dan tenggat pengumpulan tugas siswa secara visual.`,
+                        title: '📅 Tab Kalender Pembelajaran',
+                        description: `${locBadge('Menu Sidebar • Kalender Pembelajaran')}Klik tab ini untuk memantau tenggat tugas, jadwal kuis, membuat agenda pribadi, serta ekspor PDF.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 6. Aksara Jawa
                 {
                     element: '[data-tour="sidebar-aksara"]',
                     popover: {
-                        title: '📜 Referensi Aksara Jawa',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Akses cepat materi 20 Aksara Nglegena, Aksara Swara, Sandhangan, dan Pasangan untuk bahan mengajar.`,
+                        title: '📜 Tab Aksara Jawa',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengakses dan mengelola materi 20 Aksara Nglegena, Pasangan, dan Sandhangan.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 7. Macapat
                 {
                     element: '[data-tour="sidebar-macapat"]',
                     popover: {
-                        title: '🎵 Referensi Tembang Macapat',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Pelajari 10 Tembang Macapat, kaidah Guru Gatra/Wilangan/Lagu, serta pemutaran audio lirik tembang.`,
+                        title: '🎵 Tab Tembang Macapat',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengakses dan mengelola materi pupuh Tembang Macapat beserta audionya.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 8. Wayang
                 {
                     element: '[data-tour="sidebar-wayang"]',
                     popover: {
-                        title: '🎭 Ensiklopedia Pewayangan',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Katalog tokoh wayang Jawa (Pandawa 5, Punakawan, Kurawa) untuk memperkaya diskusi kelas.`,
+                        title: '🎭 Tab Pewayangan',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengakses dan mengelola ensiklopedia tokoh pewayangan Jawa.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 9. Kamus
+                {
+                    element: '[data-tour="sidebar-kawruh-basa"]',
+                    popover: {
+                        title: '📚 Tab Kawruh Basa',
+                        description: `${locBadge('Menu Sidebar • Material Support')}Klik tab ini untuk mengelola materi Paribasan, Bebasan, Saloka, dan Pepindhan.`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="sidebar-kamus"]',
                     popover: {
-                        title: '📖 Kamus Kosakata Jawa',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Pencarian kosakata Jawa Ngoko dan Krama terurut abjad (A-Z) lengkap dengan pelafalan suara audio.`,
+                        title: '📖 Tab Kamus Kosakata',
+                        description: `${locBadge('Menu Sidebar • Kamus Kosakata')}Klik tab ini untuk mencari atau menambah kosakata Bahasa Jawa Ngoko dan Krama lengkap dengan audio.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 10. Translator
                 {
                     element: '[data-tour="sidebar-translator"]',
                     popover: {
-                        title: '🔤 Translator Jawa Instan',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Terjemahkan kalimat Bahasa Indonesia ke Bahasa Jawa Ngoko dan Krama secara praktis.`,
+                        title: '🔤 Tab Translator Jawa',
+                        description: `${locBadge('Menu Sidebar • Translator Jawa')}Klik tab ini untuk menerjemahkan teks Indonesia ke Jawa Ngoko dan Krama Halus.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 11. Quick Button: Buat Kelas Baru (jika ada di halaman)
+                {
+                    element: '[data-tour="sidebar-user-profile"]',
+                    popover: {
+                        title: '👤 Menu Profil & Logout',
+                        description: `${locBadge('Sidebar Bawah • Akun Pengajar')}Klik bagian akun ini untuk memperbarui biodata, mengganti kata sandi, atau keluar (Logout).`,
+                        side: sidePos,
+                        align: 'end'
+                    }
+                },
                 {
                     element: '[data-tour="teacher-btn-buat-kelas"]',
                     popover: {
-                        title: '⚡ Tombol Pintas Buat Kelas',
-                        description: `${locBadge('Pojok Kanan Atas Halaman')}Klik tombol ini untuk langsung membuka formulir pembuatan ruang kelas baru.`,
+                        title: '⚡ Tombol Buat Kelas Baru',
+                        description: `${locBadge('Tombol Aksi di Halaman')}Tekan tombol ini untuk langsung membuka formulir pembuatan ruang kelas baru.`,
                         side: 'bottom',
                         align: 'end'
                     }
                 },
-                // 12. Tutorial Trigger
+                {
+                    element: '[data-tour="calendar-btn-buat-jadwal"]',
+                    popover: {
+                        title: '➕ Tombol Buat Jadwal Pribadi',
+                        description: `${locBadge('Halaman Kalender')}Tekan tombol ini untuk menambahkan catatan jadwal pribadi ke kalender Anda.`,
+                        side: 'bottom',
+                        align: 'end'
+                    }
+                },
+                {
+                    element: '#translateBtn',
+                    popover: {
+                        title: '✨ Tombol Terjemahkan',
+                        description: `${locBadge('Halaman Translator')}Setelah mengetik kalimat di kotak input, tekan tombol ini untuk melihat hasil terjemahan Ngoko / Krama.`,
+                        side: 'top',
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="btn-tutorial-trigger"]',
                     popover: {
-                        title: '❓ Panduan Tutorial Kapan Saja',
-                        description: `${locBadge('Tombol di Navbar Kanan Atas')}Klik tombol <b>Tutorial System</b> ini kapan saja untuk memutar kembali petunjuk penggunaan sistem BasaKula.`,
+                        title: '❓ Tombol Tutorial System',
+                        description: `${locBadge('Navbar Kanan Atas')}Klik tombol <b>Tutorial System</b> ini kapan saja jika ingin melihat kembali letak fitur dan tombol di sistem.`,
                         side: 'bottom',
                         align: 'end'
                     }
                 }
             ];
         } else {
-            // Student / Pelajar (Default)
+            // Student / Pelajar
             return [
-                // 1. Mobile Hamburger Menu
                 {
                     element: '#sidebarCollapse',
+                    mobileOnly: true,
                     popover: {
-                        title: '📱 Menu Navigasi Belajar',
-                        description: `${locBadge('Tombol ☰ di Navbar Kiri Atas')}Tekan tombol menu ini untuk membuka daftar modul pembelajaran, ruang kelas, dan fitur belajar di HP kamu.`,
+                        title: '📱 Tombol Menu Belajar',
+                        description: `${locBadge('Navbar Kiri Atas (☰)')}Tekan tombol garis tiga ini untuk membuka seluruh daftar menu ruang kelas dan modul belajar di HP kamu.`,
                         side: 'bottom',
                         align: 'start'
                     }
                 },
-                // 2. Sidebar Header
                 {
                     element: '[data-tour="sidebar-header"]',
                     popover: {
-                        title: '🎓 Sugeng Rawuh di BasaKula LMS!',
-                        description: `${locBadge('Header Navigasi Sidebar')}Selamat datang! Mari ikuti tur interaktif untuk mengetahui letak seluruh modul dan fitur belajar Bahasa Jawa.`,
+                        title: '🎓 Sugeng Rawuh di BasaKula!',
+                        description: `${locBadge('Logo & Header Sidebar')}Selamat datang! Mari ikuti panduan visual ini untuk melihat langsung posisi setiap tab dan tombol belajar Bahasa Jawa.`,
                         side: sidePos,
                         align: 'start'
                     }
                 },
-                // 3. Dashboard Siswa
                 {
                     element: '[data-tour="sidebar-dashboard-siswa"]',
                     popover: {
-                        title: '🏠 Dashboard & Kelas Saya',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Halaman utama untuk melihat kelas yang kamu ikuti, memantau tugas & kuis aktif, serta progres belajarmu.`,
+                        title: '🏠 Tab Dashboard & Kelas Saya',
+                        description: `${locBadge('Menu Sidebar • Dashboard & Kelas')}Klik tab ini untuk melihat seluruh kelas yang kamu ikuti, membuka materi minggu, mengumpulkan tugas, dan mengerjakan kuis.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 4. Kalender
                 {
                     element: '[data-tour="sidebar-kalender"]',
                     popover: {
-                        title: '📅 Kalender Pembelajaran',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Cek jadwal kuis, pengumpulan tugas sekolah, dan agenda kegiatan belajar kamu agar tidak terlewat.`,
+                        title: '📅 Tab Kalender Pembelajaran',
+                        description: `${locBadge('Menu Sidebar • Kalender Pembelajaran')}Klik tab ini untuk memantau tenggat tugas, jadwal kuis, dan mencatat jadwal belajar pribadimu.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 5. Aksara Jawa
                 {
                     element: '[data-tour="sidebar-aksara"]',
                     popover: {
-                        title: '📜 Modul Aksara Jawa',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Sinau 20 Aksara Carakan Nglegena, Aksara Swara, Sandhangan, dan Pasangan dengan font Jawa interaktif.`,
+                        title: '📜 Tab Aksara Jawa',
+                        description: `${locBadge('Menu Sidebar • Modul Belajar')}Klik tab ini untuk belajar 20 Aksara Nglegena, Pasangan, dan Sandhangan lengkap dengan suara pelafalan.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 6. Macapat
                 {
                     element: '[data-tour="sidebar-macapat"]',
                     popover: {
-                        title: '🎵 Modul Tembang Macapat',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Sinau 10 Tembang Macapat, kaidah Guru Gatra/Wilangan/Lagu, serta dengarkan audio tembang macapat.`,
+                        title: '🎵 Tab Tembang Macapat',
+                        description: `${locBadge('Menu Sidebar • Modul Belajar')}Klik tab ini untuk mempelajari pupuh Tembang Macapat, aturan Guru Gatra/Wilangan/Lagu, dan mendengarkan audionya.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 7. Wayang
                 {
                     element: '[data-tour="sidebar-wayang"]',
                     popover: {
-                        title: '🎭 Ensiklopedia Pewayangan',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Jelajahi tokoh wayang Jawa (Pandawa 5, Punakawan, Kurawa) lengkap dengan silsilah dan watak kesatria.`,
+                        title: '🎭 Tab Pewayangan',
+                        description: `${locBadge('Menu Sidebar • Modul Belajar')}Klik tab ini untuk mengenal tokoh pewayangan Jawa seperti Pandawa, Punakawan, dan Kurawa.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 8. Kamus
+                {
+                    element: '[data-tour="sidebar-kawruh-basa"]',
+                    popover: {
+                        title: '📚 Tab Kawruh Basa',
+                        description: `${locBadge('Menu Sidebar • Modul Belajar')}Klik tab ini untuk belajar peribahasa dan ungkapan Jawa (Paribasan, Bebasan, Saloka, Pepindhan).`,
+                        side: sidePos,
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="sidebar-kamus"]',
                     popover: {
-                        title: '📖 Kamus Kosakata Jawa',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Cari arti kata Ngoko dan Krama dari A-Z dan dengarkan suara pengucapan audio aslinya.`,
+                        title: '📖 Tab Kamus Kosakata',
+                        description: `${locBadge('Menu Sidebar • Kamus Kosakata')}Klik tab ini untuk mencari arti kosakata Bahasa Indonesia, Ngoko, dan Krama beserta audionya.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 9. Translator
                 {
                     element: '[data-tour="sidebar-translator"]',
                     popover: {
-                        title: '🔤 Translator Jawa Praktis',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Terjemahkan kalimat Bahasa Indonesia ke Bahasa Jawa Ngoko dan Krama Halus secara instan.`,
+                        title: '🔤 Tab Translator Jawa',
+                        description: `${locBadge('Menu Sidebar • Translator Jawa')}Klik tab ini untuk menerjemahkan kata atau kalimat ke Bahasa Jawa Ngoko dan Krama Halus.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 10. Bookmark
                 {
                     element: '[data-tour="sidebar-bookmark"]',
                     popover: {
-                        title: '🔖 Bookmark Simpanan Saya',
-                        description: `${locBadge('Menu Sidebar Kiri')}<b>Terletak di sini!</b> Buka kembali materi, kuis, kosakata, dan tokoh wayang favorit yang telah kamu tandai dengan tanda bookmark.`,
+                        title: '🔖 Tab Bookmark Saya',
+                        description: `${locBadge('Menu Sidebar • Bookmark')}Klik tab ini untuk membuka kembali materi favorit yang sudah kamu simpan dengan ikon bookmark.`,
                         side: sidePos,
                         align: 'center'
                     }
                 },
-                // 11. Quick Button: Gabung Kelas (jika ada di halaman)
+                {
+                    element: '[data-tour="sidebar-user-profile"]',
+                    popover: {
+                        title: '👤 Menu Profil & Logout',
+                        description: `${locBadge('Sidebar Bawah • Akun Pelajar')}Klik bagian akun ini untuk mengedit profil, mengganti kata sandi, atau keluar (Logout) dari akunmu.`,
+                        side: sidePos,
+                        align: 'end'
+                    }
+                },
                 {
                     element: '[data-tour="student-btn-gabung-kelas"]',
                     popover: {
-                        title: '⚡ Tombol Gabung Kelas Anyar',
-                        description: `${locBadge('Banner Dashboard Siswa')}Masukkan kode unik kelas yang diberikan oleh gurumu melalui tombol ini untuk langsung bergabung ke ruang kelas!`,
+                        title: '⚡ Tombol Gabung Kelas',
+                        description: `${locBadge('Tombol Aksi di Dashboard')}Tekan tombol ini lalu masukkan kode kelas dari gurumu untuk langsung bergabung ke ruang kelas!`,
                         side: 'bottom',
                         align: 'end'
                     }
                 },
-                // 12. Tutorial Trigger
+                {
+                    element: '[data-tour="calendar-btn-buat-jadwal"]',
+                    popover: {
+                        title: '➕ Tombol Buat Jadwal Pribadi',
+                        description: `${locBadge('Halaman Kalender')}Tekan tombol ini untuk membuat pengingat jadwal belajar pribadi di kalendermu.`,
+                        side: 'bottom',
+                        align: 'end'
+                    }
+                },
+                {
+                    element: '#translateBtn',
+                    popover: {
+                        title: '✨ Tombol Terjemahkan',
+                        description: `${locBadge('Halaman Translator')}Ketik teks di kolom kiri, pilih ragam Ngoko atau Krama Halus, lalu klik tombol ini untuk menerjemahkan.`,
+                        side: 'top',
+                        align: 'center'
+                    }
+                },
                 {
                     element: '[data-tour="btn-tutorial-trigger"]',
                     popover: {
-                        title: '❓ Bantuan & Tutorial Belajar',
-                        description: `${locBadge('Tombol di Navbar Kanan Atas')}Jika bingung mencari letak fitur atau modul, tekan tombol <b>Tutorial System</b> ini kapan saja untuk memutar ulang panduan!`,
+                        title: '❓ Tombol Tutorial System',
+                        description: `${locBadge('Navbar Kanan Atas')}Jika lupa letak menu atau tombol tertentu, klik tombol <b>Tutorial System</b> ini kapan saja!`,
                         side: 'bottom',
                         align: 'end'
                     }
                 }
             ];
         }
+    }
+
+    function openSidebarForTour(sidebar, backdrop, isMobile) {
+        if (!sidebar) return;
+        if (isMobile) {
+            // Pada mobile (< 992px), class .active MENAMPILKAN drawer sidebar
+            sidebar.classList.add('active');
+            sidebar.classList.add('tour-open');
+            if (backdrop) backdrop.classList.remove('active');
+            document.body.classList.add('sidebar-open');
+        } else {
+            // Pada desktop (>= 992px), class .active MENYEMBUNYIKAN sidebar -> wajib dihapus agar sidebar selalu terlihat!
+            sidebar.classList.remove('active');
+            sidebar.classList.add('tour-open');
+        }
+    }
+
+    function closeMobileSidebarForTour(sidebar, backdrop, isMobile) {
+        if (!sidebar || !isMobile) return;
+        sidebar.classList.remove('active');
+        sidebar.classList.remove('tour-open');
+        if (backdrop) backdrop.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+    }
+
+    function cleanupSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const isMobile = isMobileScreen();
+        if (sidebar) {
+            sidebar.classList.remove('tour-open');
+            if (isMobile) {
+                sidebar.classList.remove('active');
+            } else if (sidebarWasCollapsedDesktop) {
+                sidebar.classList.add('active');
+            } else {
+                sidebar.classList.remove('active');
+            }
+        }
+        if (backdrop) {
+            backdrop.classList.remove('active');
+        }
+        document.body.classList.remove('sidebar-open');
     }
 
     function initDriver() {
@@ -432,8 +557,12 @@ window.BasaKulaTutorial = (function () {
 
         return driverFn({
             animate: true,
-            opacity: 0.78,
-            padding: 8,
+            overlayColor: '#0f172a',
+            overlayOpacity: 0.72,
+            stagePadding: 8,
+            stageRadius: 14,
+            popoverOffset: 14,
+            smoothScroll: false,
             allowClose: true,
             overlayClickNext: false,
             popoverClass: 'basakula-tour-popover',
@@ -442,48 +571,43 @@ window.BasaKulaTutorial = (function () {
             doneBtnText: 'Selesai ✨',
             progressText: 'Langkah {{current}} dari {{total}}',
             showProgress: true,
-            onHighlightStarted: function (element, step, options) {
+            onHighlightStarted: function (element) {
                 const isMobile = isMobileScreen();
                 const sidebar = document.querySelector('.sidebar');
                 const backdrop = document.getElementById('sidebar-backdrop');
-                const isInsideSidebar = element && sidebar && sidebar.contains(element);
+                const isInsideSidebar = !!(element && sidebar && sidebar.contains(element));
 
                 if (isInsideSidebar) {
-                    // Open sidebar smoothly and keep it visible
-                    if (sidebar) {
-                        sidebar.classList.add('active');
-                        sidebar.classList.add('tour-open');
-                        if (backdrop) backdrop.classList.remove('active');
-                        if (isMobile) document.body.classList.add('sidebar-open');
-                        try {
-                            element.scrollIntoView({ behavior: 'instant', block: 'center' });
-                        } catch (e) {
-                            element.scrollIntoView();
-                        }
+                    openSidebarForTour(sidebar, backdrop, isMobile);
+                    try {
+                        element.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
+                    } catch (e) {
+                        element.scrollIntoView();
                     }
                 } else {
-                    // Outside sidebar: close sidebar on mobile so element on page is in full view
-                    if (sidebar && isMobile) {
-                        sidebar.classList.remove('active');
-                        sidebar.classList.remove('tour-open');
-                        document.body.classList.remove('sidebar-open');
-                    }
+                    closeMobileSidebarForTour(sidebar, backdrop, isMobile);
                     if (element) {
                         try {
-                            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            element.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
                         } catch (e) {
                             element.scrollIntoView();
                         }
                     }
                 }
+
+                // Segera sinkronkan posisi kotak spotlight cutout setelah sidebar & scroll siap
+                requestAnimationFrame(function () {
+                    if (driverObj && typeof driverObj.refresh === 'function') {
+                        driverObj.refresh();
+                    }
+                });
             },
-            onHighlighted: function (element, step, options) {
-                // Ensure alignment recalculation after any smooth scroll finishes
+            onHighlighted: function () {
                 setTimeout(function () {
                     if (driverObj && typeof driverObj.refresh === 'function') {
                         driverObj.refresh();
                     }
-                }, 80);
+                }, 120);
             },
             onDestroyed: function () {
                 cleanupSidebar();
@@ -492,39 +616,47 @@ window.BasaKulaTutorial = (function () {
         });
     }
 
-    function cleanupSidebar() {
-        const sidebar = document.querySelector('.sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-        if (sidebar) {
-            sidebar.classList.remove('active');
-            sidebar.classList.remove('tour-open');
-        }
-        if (backdrop) {
-            backdrop.classList.remove('active');
-        }
-        document.body.classList.remove('sidebar-open');
-    }
-
     function startTour() {
-        if (!driverObj) {
-            driverObj = initDriver();
+        const sidebar = document.querySelector('.sidebar');
+        sidebarWasCollapsedDesktop = !!(sidebar && !isMobileScreen() && sidebar.classList.contains('active'));
+
+        // Pastikan sidebar desktop dalam keadaan terbuka sebelum mendeteksi elemen
+        if (sidebar && !isMobileScreen()) {
+            sidebar.classList.remove('active');
         }
 
+        if (driverObj && typeof driverObj.destroy === 'function') {
+            driverObj.destroy();
+            driverObj = null;
+        }
+
+        driverObj = initDriver();
         if (!driverObj) {
             alert('Panduan tutorial sedang disiapkan. Silakan coba sebentar lagi.');
             return;
         }
 
         const role = window.BASAKULA_USER_ROLE || 'student';
+        const isMobile = isMobileScreen();
         const rawSteps = getStepsForRole(role);
 
-        // Filter steps to only include elements that exist and are visible in DOM
+        // Filter langkah agar hanya menyorot elemen yang benar-benar ada di halaman aktif
         const validSteps = rawSteps.filter(step => {
+            if (step.mobileOnly && !isMobile) return false;
             if (!step.element) return true;
+
             const el = document.querySelector(step.element);
             if (!el) return false;
+
+            // Elemen di dalam sidebar selalu valid karena sidebar akan dibuka otomatis saat step tersebut aktif
+            if (sidebar && sidebar.contains(el)) {
+                return true;
+            }
+
             const style = window.getComputedStyle(el);
             if (style.display === 'none' || style.visibility === 'hidden') return false;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) return false;
             return true;
         });
 
@@ -537,7 +669,7 @@ window.BasaKulaTutorial = (function () {
         driverObj.drive();
     }
 
-    // Safety fallback: ensure clicking Done on the last step or Close (x) button always finishes the tour cleanly
+    // Fallback: pastikan tombol Selesai atau tombol Close (x) selalu mengakhiri tur dengan bersih
     document.addEventListener('click', function (e) {
         const btn = e.target.closest('.driver-popover-next-btn, .driver-popover-close-btn');
         if (!btn || !driverObj) return;
@@ -547,13 +679,13 @@ window.BasaKulaTutorial = (function () {
                 if (driverObj && typeof driverObj.destroy === 'function') {
                     driverObj.destroy();
                 }
-            }, 10);
+            }, 15);
         } else if (btn.classList.contains('driver-popover-next-btn') && typeof driverObj.hasNextStep === 'function' && !driverObj.hasNextStep()) {
             setTimeout(function () {
                 if (driverObj && typeof driverObj.destroy === 'function') {
                     driverObj.destroy();
                 }
-            }, 10);
+            }, 15);
         }
     });
 

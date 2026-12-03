@@ -131,6 +131,7 @@ Route::middleware(['auth'])->prefix('student/classroom')->name('student.classroo
 
     // Evaluasi / Quiz Kelas
     Route::get('/quizzes/{quiz}', [\App\Http\Controllers\Student\ClassroomQuizController::class, 'show'])->name('quiz.show');
+    Route::get('/quizzes/{quiz}/take', [\App\Http\Controllers\Student\ClassroomQuizController::class, 'take'])->name('quiz.take');
     Route::post('/quizzes/{quiz}', [\App\Http\Controllers\Student\ClassroomQuizController::class, 'submit'])->name('quiz.submit');
     Route::get('/quizzes/{quiz}/result/{attempt?}', [\App\Http\Controllers\Student\ClassroomQuizController::class, 'result'])->name('quiz.result');
     Route::get('/quizzes/{quiz}/review/{attempt?}', [\App\Http\Controllers\Student\ClassroomQuizController::class, 'review'])->name('quiz.review');

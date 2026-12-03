@@ -413,9 +413,9 @@
                                             <i class="fa-solid fa-clock-rotate-left me-2"></i>Sudah Terlambat Mengerjakan
                                         </button>
                                     @else
-                                        {{-- Masih Bisa Mengerjakan --}}
-                                        <a href="{{ route('student.classroom.quiz.show', $post->quiz) }}" target="_blank" class="btn rounded-pill fw-bold btn-bouncy shadow-sm px-4 text-white" style="background:#8B5CF6;">
-                                            <i class="fa-solid fa-play me-2"></i>{{ $hasAttempted ? 'Ulangi Kerjakan Kuis' : 'Kerjakan Kuis' }}
+                                        {{-- Masih Bisa Mengerjakan: Arahkan ke halaman Detail Quiz terlebih dahulu --}}
+                                        <a href="{{ route('student.classroom.quiz.show', $post->quiz) }}" class="btn rounded-pill fw-bold btn-bouncy shadow-sm px-4 text-white" style="background:#8B5CF6;">
+                                            <i class="fa-solid fa-circle-info me-2"></i>{{ $hasAttempted ? 'Detail & Ulangi Kuis' : 'Lihat Detail & Kerjakan' }}
                                         </a>
                                     @endif
                                 </div>

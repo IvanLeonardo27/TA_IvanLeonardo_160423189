@@ -1,50 +1,66 @@
-/* BasaKula LMS - Custom Driver.js Tutorial Tour Stylesheet */
+/* BasaKula LMS - Custom Driver.js Interactive Spotlight Tutorial Stylesheet */
 
 .driver-popover.basakula-tour-popover {
     background-color: #ffffff !important;
     color: #1e293b !important;
-    border-radius: 24px !important;
-    padding: 20px 24px !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 20px 25px -5px rgba(13, 59, 46, 0.15), 0 8px 10px -6px rgba(13, 59, 46, 0.1) !important;
-    max-width: 420px !important;
+    border-radius: 20px !important;
+    padding: 18px 22px !important;
+    border: 2px solid #0d3b2e !important;
+    box-shadow: 0 24px 40px -10px rgba(13, 59, 46, 0.28), 0 10px 18px -6px rgba(0, 0, 0, 0.16) !important;
+    max-width: 390px !important;
     font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 }
 
+.driver-popover.basakula-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+    border-right-color: #0d3b2e !important;
+}
+.driver-popover.basakula-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+    border-left-color: #0d3b2e !important;
+}
+.driver-popover.basakula-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+    border-bottom-color: #0d3b2e !important;
+}
+.driver-popover.basakula-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+    border-top-color: #0d3b2e !important;
+}
+
 .driver-popover.basakula-tour-popover .driver-popover-title {
-    font-size: 1.15rem !important;
+    font-size: 1.08rem !important;
     font-weight: 800 !important;
     color: #0d3b2e !important;
     margin-bottom: 8px !important;
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
+    padding-right: 22px !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-description {
-    font-size: 0.875rem !important;
+    font-size: 0.87rem !important;
     line-height: 1.55 !important;
-    color: #475569 !important;
-    margin-bottom: 16px !important;
+    color: #334155 !important;
+    margin-bottom: 14px !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-footer {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    margin-top: 16px !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
     padding-top: 12px !important;
-    border-top: 1px solid #f1f5f9 !important;
+    border-top: 1px solid #e2e8f0 !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-progress-text {
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
     font-weight: 700 !important;
     color: #92400e !important;
     background-color: #fef3c7 !important;
     padding: 4px 10px !important;
     border-radius: 9999px !important;
     border: 1px solid #fde68a !important;
+    white-space: nowrap !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-navigation-btns {
@@ -53,9 +69,9 @@
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-btn {
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
     font-weight: 700 !important;
-    padding: 6px 14px !important;
+    padding: 7px 14px !important;
     border-radius: 12px !important;
     border: none !important;
     cursor: pointer !important;
@@ -64,12 +80,13 @@
     align-items: center !important;
     justify-content: center !important;
     gap: 4px !important;
+    text-shadow: none !important;
     transition: all 0.15s ease !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-prev-btn {
     background-color: #f1f5f9 !important;
-    color: #475569 !important;
+    color: #334155 !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-prev-btn:hover {
@@ -80,7 +97,7 @@
 .driver-popover.basakula-tour-popover .driver-popover-next-btn {
     background-color: #0d3b2e !important;
     color: #ffffff !important;
-    box-shadow: 0 2px 4px rgba(13, 59, 46, 0.2) !important;
+    box-shadow: 0 3px 8px rgba(13, 59, 46, 0.25) !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-next-btn:hover {
@@ -89,40 +106,13 @@
 
 .driver-popover.basakula-tour-popover .driver-popover-close-btn {
     color: #94a3b8 !important;
-    top: 14px !important;
-    right: 14px !important;
-    font-size: 1.2rem !important;
+    top: 12px !important;
+    right: 12px !important;
+    font-size: 1.25rem !important;
 }
 
 .driver-popover.basakula-tour-popover .driver-popover-close-btn:hover {
     color: #e11d48 !important;
-}
-
-/* Tutorial Floating Widget Button */
-#btn-start-tutorial-floating {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 1040;
-    background: #0d3b2e;
-    color: #ffffff;
-    border: 2px solid #b4833e;
-    padding: 10px 18px;
-    border-radius: 9999px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-#btn-start-tutorial-floating:hover {
-    transform: translateY(-2px) scale(1.03);
-    background: #14532d;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
 }
 
 /* ─── Location Badge Inside Popover ─────────────────────────── */
@@ -130,65 +120,97 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #f0fdf4;
-    color: #166534;
-    border: 1px solid #bbf7d0;
-    font-size: 0.76rem;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-size: 0.74rem;
     font-weight: 700;
     padding: 4px 10px;
-    border-radius: 20px;
+    border-radius: 999px;
     margin-bottom: 8px;
 }
 
-/* ─── Spotlighted Active Element Beacon Animation ──────────── */
+/* ─── Spotlighted Active Element Visual Highlight Ring ─────── */
 .driver-active-element {
     position: relative !important;
-    z-index: 100003 !important;
-    outline: 3px solid #C9A66B !important;
+    outline: 3px solid #f59e0b !important;
     outline-offset: 3px !important;
     border-radius: 12px !important;
-    animation: tourPulseBeacon 1.6s infinite alternate ease-in-out !important;
-    transition: all 0.2s ease !important;
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28), 0 0 24px rgba(16, 185, 129, 0.45) !important;
+    animation: tourPulseBeacon 1.4s infinite alternate ease-in-out !important;
+    transition: outline-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Highlight ekstra kontras saat elemen yang disorot berada di dalam sidebar */
+.sidebar .nav-item.driver-active-element,
+.sidebar .nav-item.driver-active-element > .nav-link,
+.sidebar .sidebar-header.driver-active-element,
+.sidebar .sidebar-user-dropdown.driver-active-element {
+    background-color: #ecfdf5 !important;
+    color: #065f46 !important;
+    font-weight: 800 !important;
+}
+
+.sidebar .nav-item.driver-active-element > .nav-link {
+    background-color: #0d3b2e !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+}
+
+.sidebar .nav-item.driver-active-element > .nav-link i {
+    color: #fbbf24 !important;
 }
 
 @keyframes tourPulseBeacon {
     0% {
-        outline-color: #C9A66B;
-        box-shadow: 0 0 0 0 rgba(201, 166, 107, 0.8), 0 0 20px rgba(201, 166, 107, 0.5);
+        outline-color: #f59e0b;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 0 18px rgba(245, 158, 11, 0.5);
     }
     100% {
-        outline-color: #22c55e;
-        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0), 0 0 25px rgba(34, 197, 94, 0.6);
+        outline-color: #10b981;
+        box-shadow: 0 0 0 9px rgba(16, 185, 129, 0.18), 0 0 28px rgba(16, 185, 129, 0.55);
     }
 }
 
-/* ─── Sidebar Handling During Tour ──────────────────────────── */
+/* ─── Sidebar Handling During Tour (Tetap Terlihat di Desktop & Mobile, Di Bawah Overlay Cutout Driver.js) ─── */
 .sidebar.tour-open {
     margin-left: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     transition: none !important;
-    z-index: 100001 !important;
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3) !important;
+    z-index: 1050 !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Pastikan SVG overlay spotlight Driver.js selalu di atas sidebar agar cutout lubang menyorot tepat ke tab */
+.driver-overlay {
+    z-index: 10000 !important;
+}
+
+.driver-popover {
+    z-index: 1000000000 !important;
 }
 
 /* ─── Mobile Popover Adaptations ────────────────────────────── */
 @media (max-width: 767.98px) {
     .driver-popover.basakula-tour-popover {
-        max-width: calc(100vw - 28px) !important;
-        padding: 16px 18px !important;
-        border-radius: 20px !important;
+        max-width: calc(100vw - 24px) !important;
+        padding: 15px 16px !important;
+        border-radius: 18px !important;
     }
 
     .driver-popover.basakula-tour-popover .driver-popover-title {
-        font-size: 1.05rem !important;
+        font-size: 1rem !important;
     }
 
     .driver-popover.basakula-tour-popover .driver-popover-description {
-        font-size: 0.84rem !important;
+        font-size: 0.83rem !important;
         margin-bottom: 12px !important;
     }
 
     .driver-popover.basakula-tour-popover .driver-popover-btn {
         padding: 6px 10px !important;
-        font-size: 0.78rem !important;
+        font-size: 0.76rem !important;
     }
 }

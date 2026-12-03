@@ -16,7 +16,7 @@
 
     <!-- Driver.js Spotlight Tour Library & Custom Styles -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
-    <link rel="stylesheet" href="{{ asset('css/basakula-tutorial.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/basakula-tutorial.css') }}?v={{ file_exists(public_path('css/basakula-tutorial.css')) ? filemtime(public_path('css/basakula-tutorial.css')) : time() }}">
 
     <style>
         :root {
@@ -84,7 +84,7 @@
 
     <!-- Driver.js & BasaKula Tutorial Engine -->
     <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
-    <script src="{{ asset('js/basakula-tutorial-tour.js') }}"></script>
+    <script src="{{ asset('js/basakula-tutorial-tour.js') }}?v={{ file_exists(public_path('js/basakula-tutorial-tour.js')) ? filemtime(public_path('js/basakula-tutorial-tour.js')) : time() }}"></script>
     @auth
     <script>
         window.BASAKULA_USER_ROLE = "admin";

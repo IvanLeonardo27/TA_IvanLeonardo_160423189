@@ -19,18 +19,19 @@
                 <button type="button" 
                         data-tour="btn-tutorial-trigger"
                         onclick="BasaKulaTutorial.startTour()" 
-                        class="btn btn-sm rounded-pill font-weight-bold px-3 me-3 d-inline-flex align-items-center gap-2 shadow-xs border-0" 
+                        class="btn btn-sm rounded-pill font-weight-bold px-3 {{ auth()->user()->isAdmin() ? 'me-3' : 'me-2 me-lg-0' }} d-inline-flex align-items-center gap-2 shadow-xs border-0" 
                         style="background: #0d3b2e; color: #ffffff; font-size: 0.8rem; font-weight: 700;">
                     <i class="fa-solid fa-circle-question text-warning"></i>
                     <span class="d-none d-sm-inline">Tutorial System</span>
                 </button>
 
+                @if(auth()->user()->isAdmin())
                 @php
                     $appNotifications = \App\Services\NotificationService::getForUser(auth()->user());
                     $unreadCount = $appNotifications->count();
                 @endphp
 
-                <!-- Notifications -->
+                <!-- Notifications (Khusus Admin — dihapus untuk Pelajar & Pengajar) -->
                 <div class="dropdown me-3 notif-dropdown-container">
                     <button class="btn btn-light position-relative border-0 rounded-circle shadow-xs d-flex align-items-center justify-content-center" 
                             type="button" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" 
@@ -56,15 +57,7 @@
                                 </span>
                                 @endif
                             </div>
-                            <small class="text-muted" style="font-size: 0.75rem;">
-                                @if(auth()->user()->isAdmin())
-                                    Panel Admin
-                                @elseif(auth()->user()->isTeacher())
-                                    Ruang Pengajar
-                                @else
-                                    Ruang Pelajar
-                                @endif
-                            </small>
+                            <small class="text-muted" style="font-size: 0.75rem;">Panel Admin</small>
                         </div>
 
                         {{-- List Notifikasi --}}
@@ -94,19 +87,20 @@
                                     <i class="fa-regular fa-bell-slash fs-4"></i>
                                 </div>
                                 <div class="fw-bold text-dark small">Tidak ada notifikasi baru</div>
-                                <small class="text-muted">Aktivitas pembelajaran dan pembaruan akan tampil di sini.</small>
+                                <small class="text-muted">Aktivitas sistem terbaru akan tampil di sini.</small>
                             </div>
                             @endforelse
                         </div>
 
                         {{-- Footer --}}
                         <div class="p-2.5 bg-light border-top text-center">
-                            <a href="{{ route('calendar.index') }}" class="btn btn-link btn-sm text-primary fw-bold text-decoration-none py-1" style="font-size: 0.82rem;">
-                                <i class="fa-solid fa-calendar-days me-1"></i> Buka Kalender Agenda Pembelajaran
+                            <a href="{{ route('admin.activities.index') }}" class="btn btn-link btn-sm text-primary fw-bold text-decoration-none py-1" style="font-size: 0.82rem;">
+                                <i class="fa-solid fa-clock-rotate-left me-1"></i> Lihat Seluruh Log Aktivitas
                             </a>
                         </div>
                     </div>
                 </div>
+                @endif
 
                 <!-- User Dropdown (Mobile visible) -->
                 <div class="dropdown d-lg-none">

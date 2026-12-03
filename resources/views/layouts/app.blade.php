@@ -45,7 +45,7 @@
     
     <!-- Driver.js Spotlight Tour Library & Custom Styles -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
-    <link rel="stylesheet" href="{{ asset('css/basakula-tutorial.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/basakula-tutorial.css') }}?v={{ file_exists(public_path('css/basakula-tutorial.css')) ? filemtime(public_path('css/basakula-tutorial.css')) : time() }}">
     
     @stack('styles')
 </head>
@@ -266,6 +266,9 @@
                     document.body.appendChild(modalEl);
                 }
 
+                // Jangan modifikasi history state saat kuis sedang dikunci
+                if (window.BASAKULA_QUIZ_LOCK_ACTIVE) return;
+
                 // Add history entry for mobile browser back button dismiss
                 if (!window.location.hash.includes('modal-active')) {
                     window.history.pushState({ modalActive: true, modalId: modalEl.id }, '', window.location.href);
@@ -283,7 +286,7 @@
                     document.body.style.removeProperty('overflow');
                     document.body.style.removeProperty('padding-right');
 
-                    if (window.history.state && window.history.state.modalActive) {
+                    if (!window.BASAKULA_QUIZ_LOCK_ACTIVE && window.history.state && window.history.state.modalActive) {
                         window.history.back();
                     }
                 }
@@ -291,6 +294,8 @@
 
             // 4. Handle Mobile Browser / Gesture Back Button to dismiss active modal
             window.addEventListener('popstate', function(e) {
+                if (window.BASAKULA_QUIZ_LOCK_ACTIVE) return;
+
                 const openModals = document.querySelectorAll('.modal.show');
                 if (openModals.length > 0) {
                     openModals.forEach(function(m) {
@@ -389,7 +394,7 @@
     
     <!-- Driver.js & BasaKula Tutorial Engine -->
     <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
-    <script src="{{ asset('js/basakula-tutorial-tour.js') }}"></script>
+    <script src="{{ asset('js/basakula-tutorial-tour.js') }}?v={{ file_exists(public_path('js/basakula-tutorial-tour.js')) ? filemtime(public_path('js/basakula-tutorial-tour.js')) : time() }}"></script>
     @auth
     <script>
         window.BASAKULA_USER_ROLE = "{{ auth()->user()->isAdmin() ? 'admin' : (auth()->user()->isTeacher() ? 'teacher' : 'student') }}";

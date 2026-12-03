@@ -169,6 +169,30 @@
                 </div>
             </div>
         </div>
+
+        <!-- Modal Peringatan Kunci Halaman Kuis (Cegah Back / Keluar Tab) -->
+        <div class="modal fade" id="quizBackLockModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="p-1.5" style="background: linear-gradient(90deg, #EF4444, #DC2626);"></div>
+                    <div class="modal-body p-4 p-sm-5 text-center">
+                        <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center"
+                             style="width: 72px; height: 72px; background: #FEE2E2; color: #DC2626;">
+                            <i class="fa-solid fa-lock fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold text-main mb-2">Tidak Dapat Keluar Saat Kuis Berlangsung!</h5>
+                        <p class="text-muted small mb-4" style="line-height: 1.6;">
+                            Anda sedang mengerjakan evaluasi. Tombol <strong>Kembali (Back)</strong> dan navigasi keluar halaman dikunci hingga Anda menyelesaikan dan mengumpulkan jawaban kuis.
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                            <button type="button" class="btn rounded-pill px-4 py-2.5 fw-bold text-white shadow-sm flex-grow-1" style="background:#8B5CF6;" data-bs-dismiss="modal">
+                                <i class="fa-solid fa-pen-to-square me-2"></i>Lanjutkan Mengerjakan Kuis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         @endif
 
     </div>
@@ -458,6 +482,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (forceSubmitBtn) {
         forceSubmitBtn.addEventListener('click', function() {
+            unlockQuizNavigation();
             isSubmittingConfirmed = true;
             radioInputs.forEach(r => r.removeAttribute('required'));
             quizForm.submit();
@@ -466,6 +491,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (confirmFinalSubmitBtn) {
         confirmFinalSubmitBtn.addEventListener('click', function() {
+            unlockQuizNavigation();
             isSubmittingConfirmed = true;
             radioInputs.forEach(r => r.removeAttribute('required'));
             quizForm.submit();
@@ -476,6 +502,72 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!isSubmittingConfirmed) {
             e.preventDefault();
             handleAttemptSubmit();
+        }
+    });
+
+    // 2c. KUNCI TOMBOL BACK & NAVIGASI KELUAR TAB SELAMA KUIS BERLANGSUNG
+    let isQuizLockActive = true;
+    window.BASAKULA_QUIZ_LOCK_ACTIVE = true;
+    const quizBackLockModalEl = document.getElementById('quizBackLockModal');
+
+    function showQuizLockWarning() {
+        if (!quizBackLockModalEl) return;
+        const lockModal = bootstrap.Modal.getOrCreateInstance(quizBackLockModalEl);
+        lockModal.show();
+    }
+
+    function unlockQuizNavigation() {
+        isQuizLockActive = false;
+        window.BASAKULA_QUIZ_LOCK_ACTIVE = false;
+    }
+
+    // Tanam state history ganda agar tombol Back browser / gesture swipe back tidak keluar dari tab kuis
+    try {
+        window.history.replaceState({ quizLocked: true, guard: 0 }, '', window.location.href);
+        window.history.pushState({ quizLocked: true, guard: 1 }, '', window.location.href);
+    } catch (e) {}
+
+    window.addEventListener('popstate', function(e) {
+        if (isQuizLockActive && !isSubmittingConfirmed) {
+            try {
+                window.history.pushState({ quizLocked: true, guard: Date.now() }, '', window.location.href);
+            } catch (err) {}
+            showQuizLockWarning();
+        }
+    });
+
+    // Cegah klik semua tautan navigasi keluar halaman (sidebar, navbar, breadcrumb, dll.)
+    document.addEventListener('click', function(e) {
+        if (!isQuizLockActive || isSubmittingConfirmed) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+
+        const href = link.getAttribute('href') || '';
+        // Izinkan link memperbesar gambar soal (target="_blank") dan anchor kosong (#)
+        if (href === '#' || href.startsWith('javascript:') || link.closest('#questionsWrapper')) {
+            return;
+        }
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        showQuizLockWarning();
+    }, true);
+
+    // Cegah shortcut keyboard Back (Alt+ArrowLeft / Backspace di luar input)
+    document.addEventListener('keydown', function(e) {
+        if (!isQuizLockActive || isSubmittingConfirmed) return;
+        if ((e.altKey && e.key === 'ArrowLeft') || (e.key === 'Backspace' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName))) {
+            e.preventDefault();
+            showQuizLockWarning();
+        }
+    });
+
+    // Peringatan native browser jika tab ditutup / di-refresh paksa
+    window.addEventListener('beforeunload', function(e) {
+        if (isQuizLockActive && !isSubmittingConfirmed) {
+            e.preventDefault();
+            e.returnValue = 'Kuis sedang berlangsung. Anda yakin ingin meninggalkan halaman?';
+            return e.returnValue;
         }
     });
 
@@ -498,7 +590,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (totalSeconds <= 0) {
             clearInterval(timerInterval);
             timerDisplay.textContent = "00:00:00";
-            alert("⏰ Waktu pengerjaan kuis telah habis! Jawaban Anda akan dikumpulkan otomatis secara otomatis.");
+            unlockQuizNavigation();
+            isSubmittingConfirmed = true;
+            alert("⏰ Waktu pengerjaan kuis telah habis! Jawaban Anda akan dikumpulkan otomatis.");
             // Remove required attribute before auto submit to ensure form sends
             radioInputs.forEach(r => r.removeAttribute('required'));
             quizForm.submit();

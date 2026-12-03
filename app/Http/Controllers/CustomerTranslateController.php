@@ -36,6 +36,9 @@ class CustomerTranslateController extends Controller
             $rawTranslated = $this->translateUsingLocalDictionary($inputText, $source, $target, $dialect);
         } else {
             if ($source === 'id' && $target === 'jw') {
+                // Perbaiki kesalahan pivot bahasa Inggris dari Google Translate (mis. "makan" -> "have" -> "duwe")
+                $rawTranslated = $this->fixPivotArtifacts($rawTranslated, $inputText);
+
                 if ($dialect === 'krama') {
                     $rawTranslated = $this->convertToKrama($rawTranslated, $inputText);
                 } else {
@@ -143,19 +146,75 @@ class CustomerTranslateController extends Controller
     }
 
     /**
+     * Memperbaiki kesalahan umum hasil pivot Google Translate (Indonesia -> Inggris -> Jawa)
+     * Contoh: "Saya mau makan nasi goreng" -> "I want to have fried rice" -> "Aku pengin duwe sega goreng"
+     */
+    private function fixPivotArtifacts(string $javaneseText, string $originalIndonesianText): string
+    {
+        $result = $javaneseText;
+        $hasPossessIndo = (bool) preg_match('/\b(punya|mempunyai|memiliki|milik|mendapat|mendapatkan)\b/iu', $originalIndonesianText);
+        $hasEatIndo     = (bool) preg_match('/\b(makan|memakan|santap|bersantap)\b/iu', $originalIndonesianText);
+        $hasDrinkIndo   = (bool) preg_match('/\b(minum|meminum)\b/iu', $originalIndonesianText);
+        $hasDepartIndo  = (bool) preg_match('/\b(berangkat|bertolak)\b/iu', $originalIndonesianText);
+
+        // 1. "makan" yang salah terjemah jadi "duwe"/"nduwe"/"gadhah" (karena pivot Inggris "to have")
+        if ($hasEatIndo && !$hasPossessIndo && preg_match('/\b(n?duwe|gadhah)\b/iu', $result)) {
+            $result = preg_replace_callback('/\b(n?duwe|gadhah)\b/iu', function ($m) {
+                return $this->matchCase($m[0], 'mangan');
+            }, $result);
+        } elseif ($hasDrinkIndo && !$hasPossessIndo && preg_match('/\b(n?duwe|gadhah)\b/iu', $result)) {
+            $result = preg_replace_callback('/\b(n?duwe|gadhah)\b/iu', function ($m) {
+                return $this->matchCase($m[0], 'ngombe');
+            }, $result);
+        }
+
+        // 2. "mau tidur/makan/minum/mandi/belajar" yang salah terjemah jadi "mangkat ..." (karena pivot Inggris "going to ...")
+        if (!$hasDepartIndo && preg_match('/\b(mau|ingin|akan|hendak)\s+(tidur|makan|minum|mandi|belajar|istirahat)\b/iu', $originalIndonesianText)) {
+            $result = preg_replace_callback('/\bmangkat\s+(turu|sare|mangan|nedha|dhahar|ngombe|adus|sinau)\b/iu', function ($m) {
+                return $this->matchCase($m[0], 'arep ' . mb_strtolower($m[1]));
+            }, $result);
+        }
+
+        // 3. "sedang makan/minum/..." yang kata "lagi"-nya hilang di hasil terjemahan
+        if (preg_match('/\bsedang\b/iu', $originalIndonesianText) && !preg_match('/\b(lagi|nembe|saweg)\b/iu', $result)) {
+            $result = preg_replace_callback('/\b(aku|kowe|dheweke|ibu|bapak)\s+(mangan|nedha|dhahar|ngombe|turu|adus|sinau|masak)\b/iu', function ($m) {
+                return $m[1] . ' lagi ' . $m[2];
+            }, $result);
+        }
+
+        // 4. "air putih" yang kata "putih"-nya hilang menjadi hanya "banyu"
+        if (preg_match('/\bair putih\b/iu', $originalIndonesianText) && !preg_match('/\b(putih|pethak)\b/iu', $result)) {
+            $result = preg_replace_callback('/\bbanyu\b/iu', function ($m) {
+                return $this->matchCase($m[0], 'banyu putih');
+            }, $result);
+        }
+
+        return $result;
+    }
+
+    /**
      * Penyempurnaan dialek Ngoko sehari-hari agar lebih luwes & natural
      */
     private function refineNgoko(string $javaneseText): string
     {
         $replacements = [
-            '/\bdina iki\b/iu'      => 'dino iki',
-            '/\bsega goreng\b/iu'   => 'sego goreng',
-            '/\bsega\b/iu'          => 'sego',
-            '/\bing restoran\b/iu'  => 'nang restoran',
-            '/\bing pasar\b/iu'     => 'nang pasar',
-            '/\bing omah\b/iu'      => 'nang omah',
-            '/\bing sekolah\b/iu'   => 'nang sekolah',
-            '/\brestoran cina\b/iu' => 'restoran Cino',
+            '/\bdina iki\b/iu'          => 'dino iki',
+            '/\bsega goreng\b/iu'       => 'sego goreng',
+            '/\bsega\b/iu'              => 'sego',
+            '/\bing restoran\b/iu'      => 'nang restoran',
+            '/\bing pasar\b/iu'         => 'nang pasar',
+            '/\bing omah\b/iu'          => 'nang omah',
+            '/\bing sekolah\b/iu'       => 'nang sekolah',
+            '/\brestoran cina\b/iu'     => 'restoran Cino',
+            // Normalisasi kata Krama nyasar yang kadang dimunculkan Google Translate pada mode Ngoko
+            '/\bnedha\b/iu'             => 'mangan',
+            '/\bdhahar\b/iu'            => 'mangan',
+            '/\bwonten ing\b/iu'        => 'nang',
+            '/\bmboten\b/iu'            => 'ora',
+            '/\bsampun\b/iu'            => 'wis',
+            '/\bdereng\b/iu'            => 'durung',
+            '/\bsaged\b/iu'             => 'iso',
+            '/\bkaliyan\b/iu'           => 'karo',
         ];
 
         $result = $javaneseText;
@@ -322,13 +381,17 @@ class CustomerTranslateController extends Controller
             'dheweke'   => 'piyambakipun',
             'mangan'    => 'dhahar',
             'nedha'     => 'dhahar',
-            'ngombe'    => 'unjuk',
+            'ngombe'    => 'ngunjuk',
             'turu'      => 'sare',
+            'adus'      => 'siram',
             'lunga'     => 'tindak',
+            'mangkat'   => 'bidhal',
             'teka'      => 'rawuh',
             'mulih'     => 'kondur',
             'tuku'      => 'mundhut',
             'nggawa'    => 'mbekta',
+            'duwe'      => 'gadhah',
+            'nduwe'     => 'gadhah',
             'ndelok'    => 'mirsani',
             'nyawang'   => 'mirsani',
             'krungu'    => 'mireng',
@@ -340,6 +403,7 @@ class CustomerTranslateController extends Controller
             'sega'      => 'sekul',
             'sego'      => 'sekul',
             'banyu'     => 'toya',
+            'putih'     => 'pethak',
             'karo'      => 'kaliyan',
             'lan'       => 'kaliyan',
             'ing'       => 'wonten',
@@ -366,6 +430,7 @@ class CustomerTranslateController extends Controller
             'durung'    => 'dereng',
             'wis'       => 'sampun',
             'isih'      => 'taksih',
+            'lagi'      => 'nembe',
             'bisa'      => 'saged',
             'iso'       => 'saged',
             'gelem'     => 'kersa',
@@ -389,6 +454,24 @@ class CustomerTranslateController extends Controller
             'kulawarga' => 'kulawarga',
             'dina'      => 'dinten',
             'dino'      => 'dinten',
+            'esuk'      => 'enjing',
+            'isuk'      => 'enjing',
+            'awan'      => 'siyang',
+            'sore'      => 'sonten',
+            'bengi'     => 'dalu',
+            'wengi'     => 'dalu',
+            'sapa'      => 'sinten',
+            'apa'       => 'menapa',
+            'piye'      => 'kados pundi',
+            'kepiye'    => 'kados pundi',
+            'jeneng'    => 'asma',
+            'jenengku'  => 'nama kula',
+            'jenengmu'  => 'asma panjenengan',
+            'jenenge'   => 'asmanipun',
+            'kanca'     => 'rencang',
+            'wong'      => 'tiyang',
+            'dhuwit'    => 'arta',
+            'jawa'      => 'Jawi',
         ];
 
         // 3. Kamus Database Kosakata (dibersihkan dari garis miring seperti "Dhahar/Nedha")

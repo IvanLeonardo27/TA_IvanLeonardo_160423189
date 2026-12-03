@@ -90,30 +90,30 @@
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="background: #ffffff; border: 1px solid #E2E8F0 !important;">
                 {{-- Header Navigasi Bulan --}}
-                <div class="card-header border-0 bg-white p-3 p-md-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
-                    <div class="d-flex align-items-center gap-3">
+                <div class="card-header border-0 bg-white p-3 p-md-4 d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-2.5 gap-md-3 min-w-0">
                         <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs" 
-                             style="width:48px;height:48px; background: rgba(31, 77, 58, 0.12); color: #1F4D3A;">
-                            <i class="fa-solid fa-calendar-days fs-4"></i>
+                             style="width:44px;height:44px; background: rgba(31, 77, 58, 0.12); color: #1F4D3A;">
+                            <i class="fa-solid fa-calendar-days fs-5"></i>
                         </div>
-                        <div>
-                            <h4 class="fw-bold text-main mb-0">{{ $monthName }}</h4>
-                            <small class="text-muted">{{ $events->count() }} Agenda Terdata di Sistem</small>
+                        <div class="min-w-0">
+                            <h4 class="fw-bold text-main mb-0 text-truncate">{{ $monthName }}</h4>
+                            <small class="text-muted d-block text-truncate">{{ $events->count() }} Agenda Terdata di Sistem</small>
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="d-flex align-items-center justify-content-between justify-content-sm-end gap-1.5 gap-sm-2 flex-nowrap">
                         <a href="{{ route('calendar.index', ['month' => $prevMonthDate->month, 'year' => $prevMonthDate->year]) }}" 
-                           class="btn btn-outline-secondary rounded-pill px-3 py-1.5 btn-sm fw-semibold shadow-xs d-inline-flex align-items-center" title="Bulan Sebelumnya">
-                            <i class="fa-solid fa-chevron-left me-1.5"></i> <span>Sebelumnya</span>
+                           class="btn btn-outline-secondary rounded-pill px-2.5 px-sm-3 py-1.5 btn-sm fw-semibold shadow-xs d-inline-flex align-items-center text-nowrap" title="Bulan Sebelumnya">
+                            <i class="fa-solid fa-chevron-left"></i> <span class="d-none d-sm-inline ms-1">Sebelumnya</span>
                         </a>
                         <a href="{{ route('calendar.index', ['month' => now()->month, 'year' => now()->year]) }}" 
-                           class="btn btn-light border rounded-pill px-3 py-1.5 btn-sm fw-bold {{ $currentDate->isCurrentMonth() && $currentDate->isCurrentYear() ? 'bg-primary-subtle text-primary border-primary' : 'text-main' }}">
+                           class="btn btn-light border rounded-pill px-3 py-1.5 btn-sm fw-bold text-nowrap {{ $currentDate->isCurrentMonth() && $currentDate->isCurrentYear() ? 'bg-primary-subtle text-primary border-primary' : 'text-main' }}">
                             Hari Ini
                         </a>
                         <a href="{{ route('calendar.index', ['month' => $nextMonthDate->month, 'year' => $nextMonthDate->year]) }}" 
-                           class="btn btn-outline-secondary rounded-pill px-3 py-1.5 btn-sm fw-semibold shadow-xs d-inline-flex align-items-center" title="Bulan Berikutnya">
-                            <span>Berikutnya</span> <i class="fa-solid fa-chevron-right ms-1.5"></i>
+                           class="btn btn-outline-secondary rounded-pill px-2.5 px-sm-3 py-1.5 btn-sm fw-semibold shadow-xs d-inline-flex align-items-center text-nowrap" title="Bulan Berikutnya">
+                            <span class="d-none d-sm-inline me-1">Berikutnya</span> <i class="fa-solid fa-chevron-right"></i>
                         </a>
                     </div>
                 </div>
@@ -146,23 +146,23 @@
                 </div>
 
                 {{-- Grid Kalender --}}
-                <div class="card-body p-2 p-sm-3 p-md-4 pt-1">
-                    {{-- Header Nama Hari --}}
-                    <div class="row g-1 g-sm-2 text-center fw-bold text-muted mb-2" style="font-size:0.82rem;">
-                        <div class="col">SEN</div>
-                        <div class="col">SEL</div>
-                        <div class="col">RAB</div>
-                        <div class="col">KAM</div>
-                        <div class="col">JUM</div>
-                        <div class="col">SAB</div>
-                        <div class="col text-danger">MIN</div>
+                <div class="card-body p-2 p-sm-3 p-md-4 pt-2">
+                    {{-- Header Nama Hari (Exact 7-col CSS Grid) --}}
+                    <div class="calendar-grid-7 text-center fw-bold text-muted mb-2" style="font-size:0.78rem;">
+                        <div>SEN</div>
+                        <div>SEL</div>
+                        <div>RAB</div>
+                        <div>KAM</div>
+                        <div>JUM</div>
+                        <div>SAB</div>
+                        <div class="text-danger">MIN</div>
                     </div>
 
-                    {{-- Cell Tanggal --}}
-                    <div class="row g-1 g-sm-2">
+                    {{-- Cell Tanggal (Exact 7-col CSS Grid) --}}
+                    <div class="calendar-grid-7">
                         {{-- Offset Hari Kosong Sebelum Tanggal 1 --}}
                         @for ($i = 1; $i < $startDayOfWeek; $i++)
-                            <div class="col" style="min-width: 14.28%; flex: 0 0 14.28%;">
+                            <div>
                                 <div class="calendar-day-cell bg-light border opacity-25"></div>
                             </div>
                         @endfor
@@ -181,7 +181,7 @@
                                 $hasEvents = $dayEvents->isNotEmpty();
                                 $hasPersonalEvents = $dayEvents->where('type', 'personal')->isNotEmpty();
                             @endphp
-                            <div class="col" style="min-width: 14.28%; flex: 0 0 14.28%;">
+                            <div class="min-w-0">
                                 <div class="border position-relative d-flex flex-column justify-content-between calendar-day-cell {{ $isToday ? 'border-2 border-primary bg-primary-subtle shadow-sm' : ($isHoliday ? 'border-danger-subtle bg-danger-subtle bg-opacity-25' : ($hasPersonalEvents ? 'border-success-subtle bg-success-subtle bg-opacity-15' : ($hasEvents ? 'bg-white shadow-xs' : ($isSunday ? 'bg-light bg-opacity-75' : 'bg-white shadow-xs')))) }}" 
                                      onclick="openDayDetailModal('{{ $dateObj->translatedFormat('l, d F Y') }}', '{{ $dateStr }}', {{ json_encode($holiday) }}, {{ json_encode($dayEvents->values()) }})"
                                      title="Klik untuk melihat agenda atau menambah jadwal pribadi pada {{ $dateObj->translatedFormat('d F Y') }}">
@@ -270,14 +270,15 @@
 
         {{-- Sidebar Kanan: Daftar Agenda Mendatang & Aktivitas --}}
         <div class="col-lg-4">
-            {{-- Kartu Jadwal Acara Pribadi Pengguna (Sesuai Konsep Screenshot) --}}
-            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <span class="d-flex align-items-center gap-2 fw-bold text-main" style="font-size: 1.05rem;">
+            {{-- Kartu Jadwal Acara Pribadi Pengguna --}}
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-sm-4 mb-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                    <span class="d-flex align-items-center gap-2 fw-bold text-main" style="font-size: 1rem;">
                         <i class="fa-solid fa-calendar-check text-success"></i> Jadwal Acara Pribadi
                     </span>
                     <button type="button" 
-                            class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5 shadow-xs" 
+                            data-tour="calendar-btn-buat-jadwal"
+                            class="btn btn-sm btn-success rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 shadow-xs text-nowrap" 
                             data-bs-toggle="modal" data-bs-target="#createEventModal" 
                             onclick="prepareCreateEvent()">
                         <i class="fa-solid fa-plus"></i> <span>Buat Jadwal</span>
@@ -285,11 +286,11 @@
                 </div>
 
                 {{-- Banner Privasi --}}
-                <div class="p-2.5 rounded-3 bg-light border mb-3 d-flex align-items-center justify-content-between text-muted" style="font-size: 0.74rem;">
+                <div class="p-2.5 rounded-3 bg-light border mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2 text-muted" style="font-size: 0.74rem;">
                     <span class="d-flex align-items-center gap-1.5">
                         <i class="fa-solid fa-lock text-success"></i> Hanya Anda yang dapat melihat jadwal ini
                     </span>
-                    <span class="badge bg-success rounded-pill px-2 py-0.5 text-white">
+                    <span class="badge bg-success rounded-pill px-2 py-0.5 text-white flex-shrink-0">
                         {{ $personalEvents->count() }} Acara
                     </span>
                 </div>
@@ -513,66 +514,66 @@
 
 {{-- Modal Tambah Jadwal Acara Pribadi --}}
 <div class="modal fade" id="createEventModal" tabindex="-1" aria-labelledby="createEventModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header border-0 pb-0">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-success-subtle text-success" style="width: 42px; height: 42px;">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow overflow-hidden">
+            <div class="modal-header border-bottom px-3 px-sm-4 py-3 bg-white flex-shrink-0">
+                <div class="d-flex align-items-center gap-2.5 min-w-0">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-success-subtle text-success flex-shrink-0" style="width: 40px; height: 40px;">
                         <i class="fa-solid fa-calendar-plus fs-5"></i>
                     </div>
-                    <div>
-                        <h6 class="modal-title fw-bold text-main mb-0" id="createEventModalLabel">Buat Jadwal Acara Pribadi</h6>
-                        <small class="text-muted" style="font-size: 0.75rem;">Hanya dapat dilihat oleh Anda sendiri</small>
+                    <div class="min-w-0">
+                        <h6 class="modal-title fw-bold text-main mb-0 text-truncate" id="createEventModalLabel">Buat Jadwal Acara Pribadi</h6>
+                        <small class="text-muted d-block text-truncate" style="font-size: 0.74rem;">Hanya dapat dilihat oleh Anda sendiri</small>
                     </div>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route('calendar.events.store') }}" method="POST">
+            <form action="{{ route('calendar.events.store') }}" method="POST" class="d-flex flex-column overflow-hidden">
                 @csrf
-                <div class="modal-body pt-3 pb-2">
+                <div class="modal-body px-3 px-sm-4 py-3 overflow-auto">
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-main">Judul Acara / Kegiatan <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-bold text-main mb-1.5">Judul Acara / Kegiatan <span class="text-danger">*</span></label>
                         <input type="text" name="title" class="form-control rounded-3 border-light-subtle" placeholder="Contoh: Belajar Kelompok Macapat, Persiapan Ujian" required>
                     </div>
 
-                    <div class="row g-2 mb-3">
-                        <div class="col-sm-7">
-                            <label class="form-label small fw-bold text-main">Tanggal <span class="text-danger">*</span></label>
+                    <div class="row g-2.5 mb-3">
+                        <div class="col-12 col-sm-7">
+                            <label class="form-label small fw-bold text-main mb-1.5">Tanggal <span class="text-danger">*</span></label>
                             <input type="date" name="event_date" id="createEventDate" class="form-control rounded-3 border-light-subtle" required>
                         </div>
-                        <div class="col-sm-5">
-                            <label class="form-label small fw-bold text-main">Waktu / Jam (WIB)</label>
+                        <div class="col-12 col-sm-5">
+                            <label class="form-label small fw-bold text-main mb-1.5">Waktu / Jam (WIB)</label>
                             <input type="time" name="event_time" id="createEventTime" class="form-control rounded-3 border-light-subtle">
-                            <small class="text-muted" style="font-size:0.7rem;">Opsional (bisa dikosongkan)</small>
+                            <small class="text-muted d-block mt-1" style="font-size:0.72rem;">Opsional (bisa dikosongkan)</small>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-main">Warna Label Kalender</label>
+                        <label class="form-label small fw-bold text-main mb-2 d-block">Warna Label Kalender</label>
                         <input type="hidden" name="color" id="createEventColorInput" value="#10B981">
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn active" style="width:28px;height:28px;background:#10B981;border:3px solid #047857;" onclick="selectColor('#10B981', 'create', this)" title="Emerald Hijau"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" style="width:28px;height:28px;background:#3B82F6;border:2px solid transparent;" onclick="selectColor('#3B82F6', 'create', this)" title="Biru"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" style="width:28px;height:28px;background:#8B5CF6;border:2px solid transparent;" onclick="selectColor('#8B5CF6', 'create', this)" title="Ungu"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" style="width:28px;height:28px;background:#F59E0B;border:2px solid transparent;" onclick="selectColor('#F59E0B', 'create', this)" title="Oranye Amber"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" style="width:28px;height:28px;background:#EF4444;border:2px solid transparent;" onclick="selectColor('#EF4444', 'create', this)" title="Merah"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" style="width:28px;height:28px;background:#EC4899;border:2px solid transparent;" onclick="selectColor('#EC4899', 'create', this)" title="Pink"></button>
+                        <div class="d-flex align-items-center gap-2.5 flex-wrap">
+                            <button type="button" class="color-picker-btn active" style="background:#10B981;border-color:#047857;" onclick="selectColor('#10B981', 'create', this)" title="Emerald Hijau" aria-label="Emerald Hijau"></button>
+                            <button type="button" class="color-picker-btn" style="background:#3B82F6;" onclick="selectColor('#3B82F6', 'create', this)" title="Biru" aria-label="Biru"></button>
+                            <button type="button" class="color-picker-btn" style="background:#8B5CF6;" onclick="selectColor('#8B5CF6', 'create', this)" title="Ungu" aria-label="Ungu"></button>
+                            <button type="button" class="color-picker-btn" style="background:#F59E0B;" onclick="selectColor('#F59E0B', 'create', this)" title="Oranye Amber" aria-label="Oranye Amber"></button>
+                            <button type="button" class="color-picker-btn" style="background:#EF4444;" onclick="selectColor('#EF4444', 'create', this)" title="Merah" aria-label="Merah"></button>
+                            <button type="button" class="color-picker-btn" style="background:#EC4899;" onclick="selectColor('#EC4899', 'create', this)" title="Pink" aria-label="Pink"></button>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-main">Keterangan / Catatan Tambahan</label>
+                        <label class="form-label small fw-bold text-main mb-1.5">Keterangan / Catatan Tambahan</label>
                         <textarea name="description" class="form-control rounded-3 border-light-subtle" rows="3" placeholder="Tuliskan catatan, tempat/tautan pertemuan, atau hal penting lainnya..."></textarea>
                     </div>
 
-                    <div class="p-2.5 rounded-3 bg-light border d-flex align-items-center gap-2 text-muted" style="font-size: 0.75rem;">
-                        <i class="fa-solid fa-lock text-success fs-6"></i>
+                    <div class="p-2.5 rounded-3 bg-light border d-flex align-items-start gap-2 text-muted" style="font-size: 0.75rem;">
+                        <i class="fa-solid fa-lock text-success mt-0.5 flex-shrink-0"></i>
                         <span><strong>Privasi Terjamin:</strong> Pengajar maupun pelajar lain tidak dapat melihat agenda ini.</span>
                     </div>
                 </div>
-                <div class="modal-footer border-0 pt-0">
-                    <button type="button" class="btn btn-light rounded-pill px-3 py-2 btn-sm fw-semibold" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-success rounded-pill px-4 py-2 btn-sm fw-bold shadow-xs">
+                <div class="modal-footer border-top bg-light px-3 px-sm-4 py-3 d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 flex-shrink-0">
+                    <button type="button" class="btn btn-light border rounded-pill px-4 py-2 btn-sm fw-semibold w-100 w-sm-auto m-0" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-success rounded-pill px-4 py-2 btn-sm fw-bold shadow-xs w-100 w-sm-auto m-0">
                         <i class="fa-solid fa-check me-1"></i> Simpan Jadwal Acara
                     </button>
                 </div>
@@ -583,61 +584,61 @@
 
 {{-- Modal Ubah Jadwal Acara Pribadi --}}
 <div class="modal fade" id="editEventModal" tabindex="-1" aria-labelledby="editEventModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header border-0 pb-0">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary" style="width: 42px; height: 42px;">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow overflow-hidden">
+            <div class="modal-header border-bottom px-3 px-sm-4 py-3 bg-white flex-shrink-0">
+                <div class="d-flex align-items-center gap-2.5 min-w-0">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary flex-shrink-0" style="width: 40px; height: 40px;">
                         <i class="fa-solid fa-pen-to-square fs-5"></i>
                     </div>
-                    <div>
-                        <h6 class="modal-title fw-bold text-main mb-0" id="editEventModalLabel">Ubah Jadwal Acara Pribadi</h6>
-                        <small class="text-muted" style="font-size: 0.75rem;">Perbarui rincian agenda pribadi Anda</small>
+                    <div class="min-w-0">
+                        <h6 class="modal-title fw-bold text-main mb-0 text-truncate" id="editEventModalLabel">Ubah Jadwal Acara Pribadi</h6>
+                        <small class="text-muted d-block text-truncate" style="font-size: 0.74rem;">Perbarui rincian agenda pribadi Anda</small>
                     </div>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="editEventForm" method="POST">
+            <form id="editEventForm" method="POST" class="d-flex flex-column overflow-hidden">
                 @csrf
                 @method('PUT')
-                <div class="modal-body pt-3 pb-2">
+                <div class="modal-body px-3 px-sm-4 py-3 overflow-auto">
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-main">Judul Acara / Kegiatan <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-bold text-main mb-1.5">Judul Acara / Kegiatan <span class="text-danger">*</span></label>
                         <input type="text" name="title" id="editEventTitle" class="form-control rounded-3 border-light-subtle" required>
                     </div>
 
-                    <div class="row g-2 mb-3">
-                        <div class="col-sm-7">
-                            <label class="form-label small fw-bold text-main">Tanggal <span class="text-danger">*</span></label>
+                    <div class="row g-2.5 mb-3">
+                        <div class="col-12 col-sm-7">
+                            <label class="form-label small fw-bold text-main mb-1.5">Tanggal <span class="text-danger">*</span></label>
                             <input type="date" name="event_date" id="editEventDate" class="form-control rounded-3 border-light-subtle" required>
                         </div>
-                        <div class="col-sm-5">
-                            <label class="form-label small fw-bold text-main">Waktu / Jam (WIB)</label>
+                        <div class="col-12 col-sm-5">
+                            <label class="form-label small fw-bold text-main mb-1.5">Waktu / Jam (WIB)</label>
                             <input type="time" name="event_time" id="editEventTime" class="form-control rounded-3 border-light-subtle">
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-main">Warna Label Kalender</label>
+                        <label class="form-label small fw-bold text-main mb-2 d-block">Warna Label Kalender</label>
                         <input type="hidden" name="color" id="editEventColorInput" value="#10B981">
-                        <div class="d-flex align-items-center gap-2 flex-wrap" id="editColorPickers">
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" data-color="#10B981" style="width:28px;height:28px;background:#10B981;border:2px solid transparent;" onclick="selectColor('#10B981', 'edit', this)" title="Emerald Hijau"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" data-color="#3B82F6" style="width:28px;height:28px;background:#3B82F6;border:2px solid transparent;" onclick="selectColor('#3B82F6', 'edit', this)" title="Biru"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" data-color="#8B5CF6" style="width:28px;height:28px;background:#8B5CF6;border:2px solid transparent;" onclick="selectColor('#8B5CF6', 'edit', this)" title="Ungu"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" data-color="#F59E0B" style="width:28px;height:28px;background:#F59E0B;border:2px solid transparent;" onclick="selectColor('#F59E0B', 'edit', this)" title="Oranye Amber"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" data-color="#EF4444" style="width:28px;height:28px;background:#EF4444;border:2px solid transparent;" onclick="selectColor('#EF4444', 'edit', this)" title="Merah"></button>
-                            <button type="button" class="btn p-0 rounded-circle color-picker-btn" data-color="#EC4899" style="width:28px;height:28px;background:#EC4899;border:2px solid transparent;" onclick="selectColor('#EC4899', 'edit', this)" title="Pink"></button>
+                        <div class="d-flex align-items-center gap-2.5 flex-wrap" id="editColorPickers">
+                            <button type="button" class="color-picker-btn" data-color="#10B981" style="background:#10B981;" onclick="selectColor('#10B981', 'edit', this)" title="Emerald Hijau" aria-label="Emerald Hijau"></button>
+                            <button type="button" class="color-picker-btn" data-color="#3B82F6" style="background:#3B82F6;" onclick="selectColor('#3B82F6', 'edit', this)" title="Biru" aria-label="Biru"></button>
+                            <button type="button" class="color-picker-btn" data-color="#8B5CF6" style="background:#8B5CF6;" onclick="selectColor('#8B5CF6', 'edit', this)" title="Ungu" aria-label="Ungu"></button>
+                            <button type="button" class="color-picker-btn" data-color="#F59E0B" style="background:#F59E0B;" onclick="selectColor('#F59E0B', 'edit', this)" title="Oranye Amber" aria-label="Oranye Amber"></button>
+                            <button type="button" class="color-picker-btn" data-color="#EF4444" style="background:#EF4444;" onclick="selectColor('#EF4444', 'edit', this)" title="Merah" aria-label="Merah"></button>
+                            <button type="button" class="color-picker-btn" data-color="#EC4899" style="background:#EC4899;" onclick="selectColor('#EC4899', 'edit', this)" title="Pink" aria-label="Pink"></button>
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold text-main">Keterangan / Catatan Tambahan</label>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold text-main mb-1.5">Keterangan / Catatan Tambahan</label>
                         <textarea name="description" id="editEventDesc" class="form-control rounded-3 border-light-subtle" rows="3"></textarea>
                     </div>
                 </div>
-                <div class="modal-footer border-0 pt-0">
-                    <button type="button" class="btn btn-light rounded-pill px-3 py-2 btn-sm fw-semibold" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 btn-sm fw-bold shadow-xs">
+                <div class="modal-footer border-top bg-light px-3 px-sm-4 py-3 d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 flex-shrink-0">
+                    <button type="button" class="btn btn-light border rounded-pill px-4 py-2 btn-sm fw-semibold w-100 w-sm-auto m-0" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 btn-sm fw-bold shadow-xs w-100 w-sm-auto m-0">
                         <i class="fa-solid fa-check me-1"></i> Simpan Perubahan
                     </button>
                 </div>
@@ -649,20 +650,20 @@
 {{-- Modal Ringkasan Agenda Tanggal & Tambah Cepat --}}
 <div class="modal fade" id="dayDetailModal" tabindex="-1" aria-labelledby="dayDetailModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header border-0 pb-0">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary" style="width: 42px; height: 42px;">
+        <div class="modal-content rounded-4 border-0 shadow overflow-hidden">
+            <div class="modal-header border-bottom px-3 px-sm-4 py-3 bg-white flex-shrink-0">
+                <div class="d-flex align-items-center gap-2.5 min-w-0">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary flex-shrink-0" style="width: 40px; height: 40px;">
                         <i class="fa-solid fa-calendar-day fs-5"></i>
                     </div>
-                    <div>
-                        <h6 class="modal-title fw-bold text-main mb-0" id="dayDetailTitle">Agenda Tanggal</h6>
-                        <small class="text-danger fw-semibold" id="dayDetailDateText">-</small>
+                    <div class="min-w-0">
+                        <h6 class="modal-title fw-bold text-main mb-0 text-truncate" id="dayDetailTitle">Agenda Tanggal</h6>
+                        <small class="text-danger fw-semibold d-block text-truncate" id="dayDetailDateText">-</small>
                     </div>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body pt-3 pb-3">
+            <div class="modal-body px-3 px-sm-4 py-3 overflow-auto">
                 {{-- Tanggal Merah / Libur jika ada --}}
                 <div id="dayDetailHolidayBox" class="p-3 rounded-4 border mb-3 d-none" style="background:#FFF5F5; border-left:4px solid #DC2626 !important;">
                     <div class="d-flex align-items-center justify-content-between mb-1">
@@ -674,7 +675,7 @@
                 </div>
 
                 {{-- Kontainer Daftar Agenda --}}
-                <h6 class="fw-bold text-main small mb-2 d-flex align-items-center justify-content-between">
+                <h6 class="fw-bold text-main small mb-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
                     <span><i class="fa-solid fa-list-check text-primary me-1"></i> Agenda & Jadwal Tanggal Ini:</span>
                     <span class="badge bg-light border text-muted rounded-pill" id="dayDetailCountBadge">0 Agenda</span>
                 </h6>
@@ -682,9 +683,9 @@
                     {{-- Diisi secara dinamis via JS --}}
                 </div>
             </div>
-            <div class="modal-footer border-0 pt-0 d-flex align-items-center justify-content-between flex-wrap gap-2">
-                <button type="button" class="btn btn-light rounded-pill px-3 py-1.5 btn-sm fw-semibold" data-bs-dismiss="modal">Tutup</button>
-                <button type="button" class="btn btn-success rounded-pill px-3 py-1.5 btn-sm fw-bold shadow-xs d-inline-flex align-items-center gap-1.5" id="dayDetailAddBtn" onclick="quickAddFromDayModal()">
+            <div class="modal-footer border-top bg-light px-3 px-sm-4 py-3 d-flex flex-column-reverse flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2 flex-shrink-0">
+                <button type="button" class="btn btn-light border rounded-pill px-3 py-2 btn-sm fw-semibold w-100 w-sm-auto m-0" data-bs-dismiss="modal">Tutup</button>
+                <button type="button" class="btn btn-success rounded-pill px-3 py-2 btn-sm fw-bold shadow-xs d-inline-flex align-items-center justify-content-center gap-1.5 w-100 w-sm-auto m-0" id="dayDetailAddBtn" onclick="quickAddFromDayModal()">
                     <i class="fa-solid fa-plus"></i> <span>Tambah Jadwal di Tanggal Ini</span>
                 </button>
             </div>
@@ -729,14 +730,18 @@
             document.getElementById('createEventColorInput').value = colorHex;
             document.querySelectorAll('#createEventModal .color-picker-btn').forEach(b => {
                 b.style.borderColor = 'transparent';
+                b.classList.remove('active');
             });
-            btnEl.style.borderColor = '#000000';
+            btnEl.style.borderColor = '#0f172a';
+            btnEl.classList.add('active');
         } else {
             document.getElementById('editEventColorInput').value = colorHex;
             document.querySelectorAll('#editColorPickers .color-picker-btn').forEach(b => {
                 b.style.borderColor = 'transparent';
+                b.classList.remove('active');
             });
-            btnEl.style.borderColor = '#000000';
+            btnEl.style.borderColor = '#0f172a';
+            btnEl.classList.add('active');
         }
     }
 
@@ -751,9 +756,11 @@
         const activeColor = eventObj.color || '#10B981';
         document.querySelectorAll('#editColorPickers .color-picker-btn').forEach(b => {
             if (b.getAttribute('data-color') === activeColor) {
-                b.style.borderColor = '#000000';
+                b.style.borderColor = '#0f172a';
+                b.classList.add('active');
             } else {
                 b.style.borderColor = 'transparent';
+                b.classList.remove('active');
             }
         });
 

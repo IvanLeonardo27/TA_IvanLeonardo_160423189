@@ -250,7 +250,7 @@
                                         </span>
                                     @else
                                         <a href="{{ $targetUrl }}" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold text-success border-success border btn-bouncy text-nowrap" style="font-size: 0.78rem;">
-                                            Kerjakan <i class="fa-solid fa-pen-to-square ms-1"></i>
+                                            Detail & Kerjakan <i class="fa-solid fa-pen-to-square ms-1"></i>
                                         </a>
                                     @endif
                                 @elseif($post->type === 'url' && $post->link_url)

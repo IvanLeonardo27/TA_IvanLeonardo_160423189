@@ -88,9 +88,43 @@
         transform: translateY(-2px);
         box-shadow: 0 8px 20px rgba(0,0,0,0.06) !important;
     }
+    .member-stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+    @media (min-width: 768px) {
+        .member-stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+        }
+    }
+    @media (max-width: 575.98px) {
+        .classroom-members-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
+        }
+        .classroom-members-tabs .nav-item {
+            flex-shrink: 0;
+        }
+        .classroom-members-tabs .classroom-nav-pill {
+            padding: 0.5rem 0.9rem !important;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+        .member-action-divider {
+            border-top: 1px solid #F1F5F9;
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+        }
+    }
     </style>
 
-    <ul class="nav nav-pills gap-2.5 mb-4 animate__animated animate__fadeInUp">
+    <ul class="nav nav-pills gap-2 mb-4 animate__animated animate__fadeInUp classroom-members-tabs">
         <li class="nav-item">
             <a href="{{ route('teacher.classroom.show', $classroom) }}" class="nav-link classroom-nav-pill rounded-pill px-4 py-2.5 fw-semibold">
                 <i class="fa-solid fa-layer-group me-2"></i>Kurikulum & Minggu
@@ -109,65 +143,65 @@
     </ul>
 
     {{-- STATISTIK RINGKAS ANGGOTA KELAS --}}
-    <div class="row g-3 mb-4 animate__animated animate__fadeInUp">
-        <div class="col-6 col-md-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100" style="border: 1px solid #E2E8F0 !important;">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs" 
-                         style="width: 50px; height: 50px; background: #DCFCE7; color: #15803D; border-radius: 14px;">
+    <div class="row g-2.5 g-md-3 mb-4 animate__animated animate__fadeInUp">
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3 p-md-4 h-100" style="border: 1px solid #E2E8F0 !important;">
+                <div class="d-flex align-items-center gap-2.5 gap-md-3">
+                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs member-stat-icon" 
+                         style="background: #DCFCE7; color: #15803D;">
                         <i class="fa-solid fa-user-graduate fs-5"></i>
                     </div>
-                    <div>
-                        <small class="text-muted fw-semibold d-block" style="font-size: 0.76rem;">Pelajar Aktif</small>
-                        <h4 class="fw-bold text-dark mb-0">{{ $students->count() }} <span class="fs-6 text-muted fw-normal">Siswa</span></h4>
+                    <div class="min-w-0">
+                        <small class="text-muted fw-semibold d-block text-truncate" style="font-size: 0.74rem;">Pelajar Aktif</small>
+                        <h4 class="fw-bold text-dark mb-0 text-truncate">{{ $students->count() }} <span class="small text-muted fw-normal">Siswa</span></h4>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100" style="border: 1px solid #E2E8F0 !important;">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs" 
-                         style="width: 50px; height: 50px; background: #E0F2FE; color: #0284C7; border-radius: 14px;">
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3 p-md-4 h-100" style="border: 1px solid #E2E8F0 !important;">
+                <div class="d-flex align-items-center gap-2.5 gap-md-3">
+                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs member-stat-icon" 
+                         style="background: #E0F2FE; color: #0284C7;">
                         <i class="fa-solid fa-chalkboard-user fs-5"></i>
                     </div>
-                    <div>
-                        <small class="text-muted fw-semibold d-block" style="font-size: 0.76rem;">Pengajar</small>
-                        <h4 class="fw-bold text-dark mb-0">1 <span class="fs-6 text-muted fw-normal">Guru</span></h4>
+                    <div class="min-w-0">
+                        <small class="text-muted fw-semibold d-block text-truncate" style="font-size: 0.74rem;">Pengajar</small>
+                        <h4 class="fw-bold text-dark mb-0 text-truncate">1 <span class="small text-muted fw-normal">Guru</span></h4>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100" style="border: 1px solid #E2E8F0 !important;">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs" 
-                         style="width: 50px; height: 50px; background: #FEE2E2; color: #DC2626; border-radius: 14px;">
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3 p-md-4 h-100" style="border: 1px solid #E2E8F0 !important;">
+                <div class="d-flex align-items-center gap-2.5 gap-md-3">
+                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs member-stat-icon" 
+                         style="background: #FEE2E2; color: #DC2626;">
                         <i class="fa-solid fa-user-xmark fs-5"></i>
                     </div>
-                    <div>
-                        <small class="text-muted fw-semibold d-block" style="font-size: 0.76rem;">Dikeluarkan</small>
-                        <h4 class="fw-bold text-dark mb-0">{{ isset($formerStudents) ? $formerStudents->count() : 0 }} <span class="fs-6 text-muted fw-normal">Histori</span></h4>
+                    <div class="min-w-0">
+                        <small class="text-muted fw-semibold d-block text-truncate" style="font-size: 0.74rem;">Dikeluarkan</small>
+                        <h4 class="fw-bold text-dark mb-0 text-truncate">{{ isset($formerStudents) ? $formerStudents->count() : 0 }} <span class="small text-muted fw-normal">Histori</span></h4>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100" style="border: 1px solid #E2E8F0 !important;">
-                <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div class="d-flex align-items-center gap-3 overflow-hidden">
-                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs" 
-                             style="width: 50px; height: 50px; background: #FEF3C7; color: #D97706; border-radius: 14px;">
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3 p-md-4 h-100" style="border: 1px solid #E2E8F0 !important;">
+                <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 h-100">
+                    <div class="d-flex align-items-center gap-2.5 min-w-0 w-100">
+                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 shadow-xs member-stat-icon" 
+                             style="background: #FEF3C7; color: #D97706;">
                             <i class="fa-solid fa-key fs-5"></i>
                         </div>
-                        <div class="overflow-hidden">
-                            <small class="text-muted fw-semibold d-block text-truncate" style="font-size: 0.76rem;">Kode Kelas</small>
-                            <h5 class="fw-bold text-primary font-monospace mb-0 text-truncate" style="letter-spacing: 1px;">{{ $classroom->code }}</h5>
+                        <div class="min-w-0 flex-grow-1">
+                            <small class="text-muted fw-semibold d-block text-truncate" style="font-size: 0.74rem;">Kode Kelas</small>
+                            <h5 class="fw-bold text-primary font-monospace mb-0 text-truncate" style="letter-spacing: 0.5px;">{{ $classroom->code }}</h5>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 flex-shrink-0 shadow-xs" onclick="copyClassCode('{{ $classroom->code }}')" title="Salin Kode Kelas">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 fw-semibold d-inline-flex align-items-center justify-content-center gap-1 flex-shrink-0 w-100 w-sm-auto shadow-xs" onclick="copyClassCode('{{ $classroom->code }}')" title="Salin Kode Kelas" style="min-height: 32px; font-size: 0.76rem;">
                         <i class="fa-regular fa-copy"></i>
-                        <span class="d-none d-lg-inline">Salin</span>
+                        <span>Salin</span>
                     </button>
                 </div>
             </div>
@@ -176,31 +210,31 @@
 
     {{-- SECTION: PENGAJAR KELAS --}}
     <div class="card border-0 shadow-sm rounded-4 bg-white mb-4 animate__animated animate__fadeInUp overflow-hidden" style="border: 1px solid #E2E8F0 !important;">
-        <div class="card-header bg-white border-bottom p-4 px-md-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: rgba(5,150,105,0.12); color: var(--primary);">
+        <div class="card-header bg-white border-bottom p-3 p-md-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2.5 gap-md-3 min-w-0">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; background: rgba(5,150,105,0.12); color: var(--primary);">
                     <i class="fa-solid fa-chalkboard-user"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <h5 class="fw-bold text-dark mb-0">Pengajar Kelas</h5>
-                    <small class="text-muted">Guru pengampu yang memfasilitasi dan mengelola kelas ini</small>
+                    <small class="text-muted d-block">Guru pengampu yang memfasilitasi dan mengelola kelas ini</small>
                 </div>
             </div>
             <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1.5 fw-semibold" style="font-size: 0.75rem;">
                 <i class="fa-solid fa-circle-check me-1"></i> 1 Pengajar Utama
             </span>
         </div>
-        <div class="card-body p-4 px-md-4">
-            <div class="p-3.5 p-md-4 rounded-4 bg-light border d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <div class="d-flex align-items-center gap-3.5">
+        <div class="card-body p-3 p-md-4">
+            <div class="p-3 p-md-4 rounded-4 bg-light border d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3 min-w-0 w-100">
                     <img src="https://ui-avatars.com/api/?name={{ urlencode($classroom->teacher->name ?? auth()->user()->name) }}&size=60&background=059669&color=fff&bold=true" 
-                         class="rounded-circle shadow-xs flex-shrink-0" width="56" height="56" alt="Avatar Pengajar" style="border: 3px solid #FFFFFF;">
-                    <div>
+                         class="rounded-circle shadow-xs flex-shrink-0" width="52" height="52" alt="Avatar Pengajar" style="border: 3px solid #FFFFFF;">
+                    <div class="min-w-0 flex-grow-1">
                         <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                            <h6 class="fw-bold text-dark mb-0 fs-6">{{ $classroom->teacher->name ?? auth()->user()->name }}</h6>
-                            <span class="badge bg-primary text-white rounded-pill px-2.5 py-0.5" style="font-size: 0.7rem;">Pengajar Utama</span>
+                            <h6 class="fw-bold text-dark mb-0 fs-6 text-truncate">{{ $classroom->teacher->name ?? auth()->user()->name }}</h6>
+                            <span class="badge bg-primary text-white rounded-pill px-2.5 py-0.5 flex-shrink-0" style="font-size: 0.7rem;">Pengajar Utama</span>
                         </div>
-                        <span class="text-muted small d-block">
+                        <span class="text-muted small d-block text-truncate">
                             <i class="fa-regular fa-envelope me-1.5 opacity-75"></i>{{ $classroom->teacher->email ?? auth()->user()->email }}
                         </span>
                     </div>
@@ -212,24 +246,24 @@
     {{-- SECTION: DAFTAR SISWA & MANAJEMEN ANGGOTA --}}
     <div class="card border-0 shadow-sm rounded-4 bg-white animate__animated animate__fadeInUp overflow-hidden mb-4" style="border: 1px solid #E2E8F0 !important;">
         {{-- Header & Toolbar --}}
-        <div class="card-header bg-white border-bottom p-4 px-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3.5">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: rgba(5,150,105,0.12); color: var(--primary);">
+        <div class="card-header bg-white border-bottom p-3 p-md-4">
+            <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-2.5 gap-md-3 min-w-0">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; background: rgba(5,150,105,0.12); color: var(--primary);">
                         <i class="fa-solid fa-user-graduate"></i>
                     </div>
-                    <div>
-                        <div class="d-flex align-items-center gap-2">
+                    <div class="min-w-0">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
                             <h5 class="fw-bold text-dark mb-0">Daftar Pelajar</h5>
                             <span class="badge bg-primary rounded-pill px-3 py-1 fw-semibold" id="studentCounterBadge">{{ $students->count() }} Siswa</span>
                         </div>
-                        <small class="text-muted">Kelola seluruh peserta didik yang tergabung di dalam kelas</small>
+                        <small class="text-muted d-block">Kelola seluruh peserta didik yang tergabung di dalam kelas</small>
                     </div>
                 </div>
 
                 @can('manageMembers', $classroom)
-                <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold shadow-xs btn-bouncy d-inline-flex align-items-center gap-2"
+                <div class="w-100 w-sm-auto">
+                    <button type="button" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-xs btn-bouncy d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto"
                             data-bs-toggle="modal" data-bs-target="#addStudentModal">
                         <i class="fa-solid fa-user-plus"></i>
                         <span>Tambah Pelajar ke Kelas</span>
@@ -239,8 +273,8 @@
             </div>
 
             {{-- Filter & Search Bar Toolbar --}}
-            <div class="p-3 bg-light rounded-4 border d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div class="flex-grow-1" style="min-width: 260px; max-width: 480px;">
+            <div class="p-2.5 p-md-3 bg-light rounded-4 border row g-2.5 align-items-center mx-0">
+                <div class="col-12 col-md-6 px-0 px-md-1">
                     <div class="input-group">
                         <span class="input-group-text bg-white border-end-0 rounded-start-pill ps-3 text-muted">
                             <i class="fa-solid fa-magnifying-glass"></i>
@@ -249,15 +283,15 @@
                                placeholder="Cari nama, email, NIS..." onkeyup="filterMemberCards()">
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3.5 py-1.5 fw-semibold shadow-xs" id="filterAllBtn" onclick="applyFilter('all')">
+                <div class="col-12 col-md-6 px-0 px-md-1 d-flex align-items-center justify-content-start justify-content-md-end gap-1.5 gap-sm-2 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold shadow-xs" id="filterAllBtn" onclick="applyFilter('all')">
                         Semua ({{ $students->count() + (isset($formerStudents) ? $formerStudents->count() : 0) }})
                     </button>
-                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3.5 py-1.5 fw-semibold" id="filterActiveBtn" onclick="applyFilter('active')">
+                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 py-1.5 fw-semibold" id="filterActiveBtn" onclick="applyFilter('active')">
                         Aktif ({{ $students->count() }})
                     </button>
                     @if(isset($formerStudents) && $formerStudents->count() > 0)
-                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3.5 py-1.5 fw-semibold" id="filterKickedBtn" onclick="applyFilter('kicked')">
+                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 py-1.5 fw-semibold" id="filterKickedBtn" onclick="applyFilter('kicked')">
                         Dikeluarkan ({{ $formerStudents->count() }})
                     </button>
                     @endif
@@ -266,22 +300,22 @@
         </div>
 
         {{-- Daftar Kartu Siswa Aktif --}}
-        <div class="card-body p-4 px-md-4">
-            <div class="row g-3.5" id="activeStudentsContainer">
+        <div class="card-body p-3 p-md-4">
+            <div class="row g-3" id="activeStudentsContainer">
                 @forelse($students as $student)
-                <div class="col-md-6 member-card-col" 
+                <div class="col-12 col-lg-6 member-card-col" 
                      data-member-type="active"
                      data-member-search="{{ strtolower($student->name . ' ' . $student->email . ' ' . ($student->user_code ?? '')) }}">
-                    <div class="card border rounded-4 p-3.5 p-md-4 h-100 bg-white shadow-xs hover-elevate-subtle transition" style="border: 1px solid #E2E8F0 !important;">
-                        <div class="d-flex align-items-center justify-content-between gap-3">
-                            <div class="d-flex align-items-center gap-3 overflow-hidden">
+                    <div class="card border rounded-4 p-3 p-md-3.5 h-100 bg-white shadow-xs hover-elevate-subtle transition" style="border: 1px solid #E2E8F0 !important;">
+                        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2.5 gap-sm-3 h-100">
+                            <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
                                 <img src="https://ui-avatars.com/api/?name={{ urlencode($student->name) }}&size=52&background=E2E8F0&color=1E293B&bold=true" 
-                                     class="rounded-circle flex-shrink-0 shadow-xs" width="48" height="48" alt="{{ $student->name }}" style="border: 2px solid #F1F5F9;">
-                                <div class="overflow-hidden">
-                                    <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.96rem;">{{ $student->name }}</h6>
+                                     class="rounded-circle flex-shrink-0 shadow-xs" width="46" height="46" alt="{{ $student->name }}" style="border: 2px solid #F1F5F9;">
+                                <div class="min-w-0 flex-grow-1">
+                                    <div class="d-flex align-items-center gap-1.5 flex-wrap mb-1">
+                                        <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.94rem; max-width: 100%;">{{ $student->name }}</h6>
                                         @if(!empty($student->user_code))
-                                        <span class="badge bg-light text-secondary font-monospace border rounded-pill px-2.5 py-0.5" style="font-size: 0.68rem;">
+                                        <span class="badge bg-light text-secondary font-monospace border rounded-pill px-2 py-0.5 flex-shrink-0" style="font-size: 0.68rem;">
                                             {{ $student->user_code }}
                                         </span>
                                         @endif
@@ -289,23 +323,23 @@
                                     <small class="text-muted text-truncate d-block" style="font-size: 0.8rem;">
                                         <i class="fa-regular fa-envelope me-1 opacity-75"></i>{{ $student->email }}
                                     </small>
-                                    <div class="d-flex align-items-center gap-2.5 mt-2 flex-wrap">
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-0.5" style="font-size: 0.68rem;">
+                                    <div class="d-flex align-items-center gap-2 mt-1.5 flex-wrap">
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size: 0.68rem;">
                                             <i class="fa-solid fa-circle me-1" style="font-size: 0.45rem;"></i>Aktif
                                         </span>
                                         <small class="text-muted" style="font-size: 0.74rem;">
-                                            <i class="fa-regular fa-calendar-check me-1 text-success"></i>Bergabung: {{ \Carbon\Carbon::parse($student->pivot->joined_at)->format('d M Y') }}
+                                            <i class="fa-regular fa-calendar-check me-1 text-success"></i>{{ \Carbon\Carbon::parse($student->pivot->joined_at)->format('d M Y') }}
                                         </small>
                                     </div>
                                 </div>
                             </div>
 
                             @can('manageMembers', $classroom)
-                            <div class="flex-shrink-0 ms-2">
+                            <div class="flex-shrink-0 member-action-divider">
                                 <form action="{{ route('teacher.classroom.member.remove', [$classroom, $student]) }}" method="POST"
                                       onsubmit="return confirm('Apakah Anda yakin ingin mengeluarkan (kick) {{ $student->name }} dari kelas? Sesuai sistem soft-delete, seluruh histori nilai dan pengumpulan tugasnya tetap tersimpan aman di database.')">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs hover-bg-danger" 
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 shadow-xs hover-bg-danger w-100 w-sm-auto text-nowrap" 
                                             style="font-size: 0.78rem;" title="Keluarkan / Kick Pelajar dari Kelas">
                                         <i class="fa-solid fa-user-xmark"></i>
                                         <span>Kick Pelajar</span>
@@ -318,7 +352,7 @@
                 </div>
                 @empty
                 <div class="col-12" id="noActiveStudentsAlert">
-                    <div class="text-center py-5 bg-light rounded-4 border border-dashed text-muted">
+                    <div class="text-center py-5 px-3 bg-light rounded-4 border border-dashed text-muted">
                         <div class="rounded-circle d-inline-flex align-items-center justify-content-center bg-white shadow-xs mb-3" style="width: 64px; height: 64px;">
                             <i class="fa-solid fa-user-graduate fs-3 text-secondary"></i>
                         </div>
@@ -338,10 +372,10 @@
 
             {{-- RIWAYAT PELAJAR YANG TELAH DIKELUARKAN (SOFT DELETE / OUT_AT) --}}
             @if(isset($formerStudents) && $formerStudents->count() > 0)
-            <div class="mt-5 pt-4 border-top" id="formerStudentsSection">
-                <div class="d-flex align-items-center justify-content-between mb-3.5 flex-wrap gap-2">
+            <div class="mt-4 mt-md-5 pt-4 border-top" id="formerStudentsSection">
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
                     <div>
-                        <h6 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                        <h6 class="fw-bold text-dark mb-1 d-flex align-items-center flex-wrap gap-2">
                             <i class="fa-solid fa-user-clock text-secondary"></i>
                             <span>Riwayat Pelajar yang Telah Dikeluarkan</span>
                             <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-0.5">{{ $formerStudents->count() }}</span>
@@ -350,38 +384,38 @@
                     </div>
                 </div>
 
-                <div class="row g-3.5">
+                <div class="row g-3">
                     @foreach($formerStudents as $fStudent)
-                    <div class="col-md-6 member-card-col"
+                    <div class="col-12 col-lg-6 member-card-col"
                          data-member-type="kicked"
                          data-member-search="{{ strtolower($fStudent->name . ' ' . $fStudent->email . ' ' . ($fStudent->user_code ?? '')) }}">
-                        <div class="card border rounded-4 p-3.5 p-md-4 h-100 bg-light border-secondary-subtle opacity-90 shadow-xs">
-                            <div class="d-flex align-items-center justify-content-between gap-3">
-                                <div class="d-flex align-items-center gap-3 overflow-hidden">
+                        <div class="card border rounded-4 p-3 p-md-3.5 h-100 bg-light border-secondary-subtle opacity-90 shadow-xs">
+                            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2.5 gap-sm-3 h-100">
+                                <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
                                     <img src="https://ui-avatars.com/api/?name={{ urlencode($fStudent->name) }}&size=52&background=94A3B8&color=fff" 
-                                         class="rounded-circle flex-shrink-0" width="48" height="48" style="filter: grayscale(100%);">
-                                    <div class="overflow-hidden">
-                                        <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                            <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.96rem;">{{ $fStudent->name }}</h6>
-                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-0.5" style="font-size: 0.65rem;">
-                                                <i class="fa-solid fa-right-from-bracket me-1"></i>Keluar (Kicked)
+                                         class="rounded-circle flex-shrink-0" width="46" height="46" style="filter: grayscale(100%);">
+                                    <div class="min-w-0 flex-grow-1">
+                                        <div class="d-flex align-items-center gap-1.5 flex-wrap mb-1">
+                                            <h6 class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.94rem; max-width: 100%;">{{ $fStudent->name }}</h6>
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5 flex-shrink-0" style="font-size: 0.65rem;">
+                                                <i class="fa-solid fa-right-from-bracket me-1"></i>Keluar
                                             </span>
                                         </div>
                                         <small class="text-muted text-truncate d-block" style="font-size: 0.8rem;">
                                             <i class="fa-regular fa-envelope me-1 opacity-75"></i>{{ $fStudent->email }}
                                         </small>
-                                        <small class="text-danger fw-semibold d-block mt-1.5" style="font-size: 0.72rem;">
-                                            <i class="fa-regular fa-clock me-1"></i>Waktu Keluar: {{ \Carbon\Carbon::parse($fStudent->pivot->out_at)->format('d M Y, H:i') }}
+                                        <small class="text-danger fw-semibold d-block mt-1" style="font-size: 0.72rem;">
+                                            <i class="fa-regular fa-clock me-1"></i>Keluar: {{ \Carbon\Carbon::parse($fStudent->pivot->out_at)->format('d M Y, H:i') }}
                                         </small>
                                     </div>
                                 </div>
 
                                 @can('manageMembers', $classroom)
-                                <div class="flex-shrink-0 ms-2">
+                                <div class="flex-shrink-0 member-action-divider">
                                     <form action="{{ route('teacher.classroom.member.add', $classroom) }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="student_id" value="{{ $fStudent->id }}">
-                                        <button type="submit" class="btn btn-sm btn-outline-success rounded-pill px-3.5 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs" 
+                                        <button type="submit" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 shadow-xs w-100 w-sm-auto text-nowrap" 
                                                 style="font-size: 0.78rem;" title="Masukkan kembali pelajar ini ke dalam kelas">
                                             <i class="fa-solid fa-rotate-left"></i>
                                             <span>Gabungkan Lagi</span>

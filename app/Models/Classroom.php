@@ -59,7 +59,7 @@ class Classroom extends Model
 
         $totalQuizzes = ClassroomQuiz::whereHas('post', function ($q) {
             $q->where('classroom_id', $this->id);
-        })->count();
+        })->count();    
 
         $totalItems = $totalAssignments + $totalQuizzes;
         if ($totalItems === 0) {

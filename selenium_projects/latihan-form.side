@@ -1,0 +1,331 @@
+{
+  "id": "9385d638-fa19-4871-8d96-c452759b958b",
+  "version": "2.0",
+  "name": "Latihan_Form",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "42a06552-6141-4d2f-b660-f5628d3c3f66",
+      "name": "TC-FRM-001_Isi_Form_Valid",
+      "commands": [
+        {
+          "id": "a5fc22ad-8097-468a-981d-bf2582c50af9",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "86d21cf4-cd0e-4922-bba0-e24b9d788c09",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "fa2075fd-a3f5-4bbd-b492-c0c4aa0b16f5",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "1a300874-959e-419f-a2d1-2caf7cb5d4ce",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2604c0e2-8525-447b-b138-4ff7b36d7171",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.success",
+          "targets": [
+            [
+              "css=.flash.success",
+              ""
+            ]
+          ],
+          "value": "You logged into a secure area!"
+        }
+      ]
+    },
+    {
+      "id": "4e3f3a15-94d7-45c7-9a67-786af0b464fc",
+      "name": "TC-FRM-002_Isi_Hanya_Username",
+      "commands": [
+        {
+          "id": "46c2a8f9-d035-4419-be7a-dd8604cf6de0",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "dd66344b-5db1-4921-94b2-840c5a4634fb",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "513df0c8-d12b-4b12-87f4-852c7cb4cf07",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ec94b4bc-c9d7-4969-8381-801d4a0a52f2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your password is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "46352a76-dd04-4323-b591-a00b0168bd36",
+      "name": "TC-FRM-003_Isi_Hanya_Password",
+      "commands": [
+        {
+          "id": "5047b1cd-006a-4a4f-9a18-86987925d6f9",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b9f7b3d8-ca7c-4603-b131-6101a6d6c40a",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "e5f735ca-0e52-4f36-8ed8-cf7e4cc0b155",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "64430223-32f7-4eb2-aef0-e80f077f6547",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your username is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "58b97c14-71dd-4789-9580-7d646e21b638",
+      "name": "TC-FRM-004_Form_Kosong",
+      "commands": [
+        {
+          "id": "e90b5592-8b1b-43c3-a015-e52e91c2be85",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1a38203c-8062-40ea-82ec-ec7eba093aaf",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ec4031ca-8b1a-47d0-9d2f-f7a54ca585ef",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your username is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "3807ccfb-6e47-4d0b-b05e-cb7d934b286f",
+      "name": "TC-FRM-005_Input_Dengan_Spasi",
+      "commands": [
+        {
+          "id": "482e5fd9-d3c3-421b-a180-6f038f1d34a8",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "93f677f4-8fe3-48f2-b3d5-5b17a8a72ebc",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "f0406678-6c63-446b-a744-13a5aca2cc20",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "1d981f2e-8c58-49cb-81ee-366bdca89e66",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c0362026-d286-4777-af81-d2b377ef0ec8",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your username is invalid!"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "570d79d6-5327-4883-9845-7d379798ea9d",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "42a06552-6141-4d2f-b660-f5628d3c3f66",
+        "4e3f3a15-94d7-45c7-9a67-786af0b464fc",
+        "46352a76-dd04-4323-b591-a00b0168bd36",
+        "58b97c14-71dd-4789-9580-7d646e21b638",
+        "3807ccfb-6e47-4d0b-b05e-cb7d934b286f"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

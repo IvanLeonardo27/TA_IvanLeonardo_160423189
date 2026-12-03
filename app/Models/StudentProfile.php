@@ -34,6 +34,22 @@ class StudentProfile extends Model
         'Sarjana 3',
     ];
 
+    public const NAME = [
+        'Agus',
+        'Budi',
+        'Harto',
+        'Tukiyan',
+        'Mickhael',
+        'Joko'
+    ];
+
+    public const ROLES = [
+        'Ketua',
+        'Angggota',
+        'Sekretaris'
+    ];
+
+
     protected $fillable = [
         'user_id',
         'nisn',

@@ -60,7 +60,6 @@ class ClassroomController extends Controller
             })
             ->count();
 
-
         return view('student.classroom.index', compact(
             'classrooms',
             'totalClassrooms',
@@ -69,7 +68,6 @@ class ClassroomController extends Controller
             'activeQuizzesCount'
         ));
     }
-
 
     /** Gabung kelas menggunakan kode */
     public function join(Request $request)

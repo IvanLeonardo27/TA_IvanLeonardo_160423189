@@ -1,0 +1,195 @@
+{
+  "id": "8c0315d0-4a00-4ecf-84eb-b6485ebfac94",
+  "version": "2.0",
+  "name": "Latihan_Dynamic",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "501846da-7701-434d-a4ef-724f66d15445",
+      "name": "TC-DYN-001_Verifikasi_Konten_Dinamis",
+      "commands": [
+        {
+          "id": "f21c6626-fdbd-4ad7-8f4f-4886b3e492f8",
+          "comment": "",
+          "command": "open",
+          "target": "/dynamic_content",
+          "targets": [
+            [
+              "/dynamic_content",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c4a97f05-7096-4402-893e-0c40f20f776e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=#content .row",
+          "targets": [
+            [
+              "css=#content .row",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "954bdb61-1419-49d1-b61a-667b40240404",
+      "name": "TC-DYN-002_Wait_For_Element",
+      "commands": [
+        {
+          "id": "5252b760-12a5-445f-8b9e-4f011112daf4",
+          "comment": "",
+          "command": "open",
+          "target": "/dynamic_loading/1",
+          "targets": [
+            [
+              "/dynamic_loading/1",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7571e35a-1a26-4114-b3aa-e0cbe77f55c5",
+          "comment": "",
+          "command": "click",
+          "target": "css=#start button",
+          "targets": [
+            [
+              "css=#start button",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c45603aa-53ab-4d27-8f6b-f48240deb5e9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=#finish h4",
+          "targets": [
+            [
+              "css=#finish h4",
+              ""
+            ]
+          ],
+          "value": "30000"
+        },
+        {
+          "id": "1ba225d1-c4f5-419a-a8dd-bc1bf115255a",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#finish h4",
+          "targets": [
+            [
+              "css=#finish h4",
+              ""
+            ]
+          ],
+          "value": "Hello World!"
+        }
+      ]
+    },
+    {
+      "id": "30a1e6f7-6510-496b-9274-d8099c81fd0d",
+      "name": "TC-DYN-003_Verifikasi_Perubahan_Konten",
+      "commands": [
+        {
+          "id": "dc359388-4165-44a8-bee1-376c14de59c8",
+          "comment": "",
+          "command": "open",
+          "target": "/dynamic_content",
+          "targets": [
+            [
+              "/dynamic_content",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1797a5b0-1bea-4356-908b-8870d156b5e0",
+          "comment": "",
+          "command": "storeText",
+          "target": "css=#content .row:first-child",
+          "targets": [
+            [
+              "css=#content .row:first-child",
+              ""
+            ]
+          ],
+          "value": "content1"
+        },
+        {
+          "id": "2b551f12-a5f3-4a92-9de1-75201ef7f9c9",
+          "comment": "",
+          "command": "refresh",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "51981e54-966f-4512-b28b-d3f9537f0f16",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [
+            [
+              "2000",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6642fbc4-560a-42b8-aa73-8c68e59a7ff6",
+          "comment": "",
+          "command": "storeText",
+          "target": "css=#content .row:first-child",
+          "targets": [
+            [
+              "css=#content .row:first-child",
+              ""
+            ]
+          ],
+          "value": "content2"
+        },
+        {
+          "id": "d370d700-09d7-4d45-a5fd-659bd501b710",
+          "comment": "",
+          "command": "assertNotEquals",
+          "target": "${content1}",
+          "targets": [
+            [
+              "${content1}",
+              ""
+            ]
+          ],
+          "value": "${content2}"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "260a893b-3d60-4673-8870-5f6219188e23",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "501846da-7701-434d-a4ef-724f66d15445",
+        "954bdb61-1419-49d1-b61a-667b40240404",
+        "30a1e6f7-6510-496b-9274-d8099c81fd0d"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

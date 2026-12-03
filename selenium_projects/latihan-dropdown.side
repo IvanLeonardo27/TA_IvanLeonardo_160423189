@@ -1,0 +1,233 @@
+{
+  "id": "7c908650-2afb-40c9-9ceb-adff5337a303",
+  "version": "2.0",
+  "name": "Latihan_Dropdown",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "7e011cea-df93-4929-ae12-317797b4351c",
+      "name": "TC-DRD-001_Pilih_Option_1",
+      "commands": [
+        {
+          "id": "a7d13b53-4a53-4e30-a79f-ea5210af0683",
+          "comment": "",
+          "command": "open",
+          "target": "/dropdown",
+          "targets": [
+            [
+              "/dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "56ce72ae-857f-4cb1-a44b-45494197a518",
+          "comment": "",
+          "command": "select",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "label=Option 1"
+        },
+        {
+          "id": "8a7b0e40-404d-4665-a75b-99a7aec1e974",
+          "comment": "",
+          "command": "assertSelectedLabel",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "Option 1"
+        }
+      ]
+    },
+    {
+      "id": "0cf848c8-d9fb-480b-8a88-ca159124e795",
+      "name": "TC-DRD-002_Pilih_Option_2",
+      "commands": [
+        {
+          "id": "fecc34bb-3f95-4083-b5e8-39799c1d83f6",
+          "comment": "",
+          "command": "open",
+          "target": "/dropdown",
+          "targets": [
+            [
+              "/dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2303c2dd-46b9-48dd-972e-90b5d96f981f",
+          "comment": "",
+          "command": "select",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "label=Option 2"
+        },
+        {
+          "id": "e03ebeea-f571-48de-a326-95505cc63028",
+          "comment": "",
+          "command": "assertSelectedLabel",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "Option 2"
+        }
+      ]
+    },
+    {
+      "id": "2d1dec13-fb59-404f-8d40-6d9b6a17f3c5",
+      "name": "TC-DRD-003_Verifikasi_Default",
+      "commands": [
+        {
+          "id": "9a87a1c7-fa88-4566-9226-0a52f2a0abc2",
+          "comment": "",
+          "command": "open",
+          "target": "/dropdown",
+          "targets": [
+            [
+              "/dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "9e83ebb7-cb5d-4d13-9e75-78d866ede8ee",
+          "comment": "",
+          "command": "assertSelectedValue",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "27810a54-9bcd-4734-99d6-291283326167",
+          "comment": "",
+          "command": "assertSelectedLabel",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "Please select an option"
+        }
+      ]
+    },
+    {
+      "id": "444fe9a7-5698-4e05-a83e-328f6a454a15",
+      "name": "TC-DRD-004_Ganti_Pilihan",
+      "commands": [
+        {
+          "id": "cc7fc0b7-e9bd-44e4-9f4c-a37f7b8a63d2",
+          "comment": "",
+          "command": "open",
+          "target": "/dropdown",
+          "targets": [
+            [
+              "/dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "d50854be-b1e9-4859-be71-4beae1a77222",
+          "comment": "",
+          "command": "select",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "label=Option 1"
+        },
+        {
+          "id": "b0bb3df5-79fd-4dd4-bab5-91be552ed0a4",
+          "comment": "",
+          "command": "assertSelectedLabel",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "Option 1"
+        },
+        {
+          "id": "bf3e6739-e9af-4055-a894-e3a2c496924a",
+          "comment": "",
+          "command": "select",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "label=Option 2"
+        },
+        {
+          "id": "72418037-8052-44ab-856d-6ac5d2954a39",
+          "comment": "",
+          "command": "assertSelectedLabel",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": "Option 2"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "9ba2f3f5-609b-4047-ac60-c9cbf22fe177",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "7e011cea-df93-4929-ae12-317797b4351c",
+        "0cf848c8-d9fb-480b-8a88-ca159124e795",
+        "2d1dec13-fb59-404f-8d40-6d9b6a17f3c5",
+        "444fe9a7-5698-4e05-a83e-328f6a454a15"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

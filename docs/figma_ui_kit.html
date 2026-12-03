@@ -1495,10 +1495,10 @@
             </div>
         </section>
 
-        <!-- 15. FORM REGISTRASI ADMIN (MATCHING LIVE ADMIN THEME) -->
+        <!-- 15A. FORM PENDAFTARAN AKUN PENGAJAR BARU (ADMIN PANEL) -->
         <section class="space-y-3">
             <div class="flex justify-between text-xs font-mono text-slate-400 border-b border-slate-800 pb-2">
-                <span class="font-bold text-emerald-400 text-sm">15. UI Form Tambah / Mendaftarkan Akun User oleh Admin</span><span>1440px Desktop</span>
+                <span class="font-bold text-emerald-400 text-sm">15A. UI Form Pendaftaran Akun Pengajar Baru oleh Admin</span><span>1440px Desktop</span>
             </div>
             <div class="w-[1440px] bg-[#f8f6f0] text-slate-800 rounded-3xl border border-slate-300 shadow-2xl flex overflow-hidden">
                 <!-- ADMIN SIDEBAR -->
@@ -1512,6 +1512,7 @@
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">📊 Dashboard Admin</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0d3b2e] text-white shadow-xs">👨‍🏫 Kelola Pengajar</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🎓 Kelola Pelajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🏫 Kelola Ruang Kelas</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🕒 Log Aktivitas</a>
                         </nav>
                     </div>
@@ -1524,7 +1525,7 @@
                         <div class="flex items-center gap-4">
                             <button class="p-2 rounded-xl bg-slate-50 border text-slate-600 text-sm font-bold">☰</button>
                             <div class="text-xs text-slate-500 font-semibold">
-                                Home / Kelola Pengajar / <span class="text-slate-900 font-extrabold">Form Pendaftaran Akun Pengguna Baru</span>
+                                Home / Kelola Pengajar / <span class="text-slate-900 font-extrabold">Form Pendaftaran Akun Pengajar Baru</span>
                             </div>
                         </div>
                     </div>
@@ -1533,45 +1534,210 @@
                     <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm max-w-4xl space-y-6">
                         <div class="flex justify-between items-center border-b pb-4">
                             <div>
-                                <h3 class="text-xl font-extrabold text-slate-900">Pendaftaran Akun Pengguna Baru</h3>
-                                <p class="text-xs text-slate-500 mt-1">Daftarkan akun Pengajar atau Pelajar dengan sistem otomatis pembuatan Kode Pengguna.</p>
+                                <h3 class="text-xl font-extrabold text-slate-900">Pendaftaran Akun Pengajar Baru</h3>
+                                <p class="text-xs text-slate-500 mt-1">Daftarkan akun Pengajar (Guru) dengan sistem otomatis pembuatan Kode Pengajar.</p>
                             </div>
                             <div class="flex gap-2">
-                                <button class="bg-[#0d3b2e] text-white text-xs font-bold px-4 py-2 rounded-xl">Role: Pengajar</button>
-                                <button class="bg-slate-100 text-slate-600 text-xs font-bold px-4 py-2 rounded-xl border">Role: Pelajar</button>
+                                <span class="bg-[#0d3b2e] text-white text-xs font-bold px-4 py-2 rounded-xl">Role: Pengajar</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-5 text-xs">
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5">Nama Lengkap & Gelar</label>
+                                <label class="block font-bold text-slate-700 mb-1.5">Nama Lengkap & Gelar Pengajar</label>
                                 <input type="text" value="Siti Rahmawati, M.Pd." class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5">Alamat Email Pengguna</label>
+                                <label class="block font-bold text-slate-700 mb-1.5">Alamat Email Pengajar</label>
                                 <input type="email" value="siti.rahmawati@sekolah.sch.id" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5">NIP / Nomor Induk</label>
+                                <label class="block font-bold text-slate-700 mb-1.5">NIP / Nomor Induk Pengajar</label>
                                 <input type="text" value="19850412 201001 2 004" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs font-mono">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5">Lembaga / Instansi Sekolah</label>
-                                <input type="text" value="SMAN 1 Surakarta" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                                <label class="block font-bold text-slate-700 mb-1.5">Nomor Telepon / WhatsApp Pengajar</label>
+                                <input type="text" value="0812-3456-7890" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1.5">Kata Sandi Default (Password)</label>
                                 <input type="password" value="••••••••••••" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
                             </div>
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1.5">Kode Unik Pengguna (Auto-Generated)</label>
-                                <input type="text" value="P-1093" readonly class="w-full p-3.5 bg-emerald-50 border border-emerald-300 font-black text-emerald-900 rounded-xl text-xs font-mono">
+                                <label class="block font-bold text-slate-700 mb-1.5">Kode Unik Pengajar (Auto-Generated)</label>
+                                <input type="text" value="2772604" readonly class="w-full p-3.5 bg-emerald-50 border border-emerald-300 font-black text-emerald-900 rounded-xl text-xs font-mono">
                             </div>
                         </div>
 
                         <div class="pt-4 border-t flex justify-end gap-3">
                             <button class="px-5 py-3 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs border">Batal</button>
-                            <button class="px-6 py-3 bg-[#0d3b2e] text-white font-extrabold rounded-xl text-xs shadow-md">💾 Simpan & Daftarkan Pengguna</button>
+                            <button class="px-6 py-3 bg-[#0d3b2e] text-white font-extrabold rounded-xl text-xs shadow-md">💾 Simpan & Daftarkan Pengajar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15B. FORM PENDAFTARAN AKUN PELAJAR BARU (ADMIN PANEL) -->
+        <section class="space-y-3">
+            <div class="flex justify-between text-xs font-mono text-slate-400 border-b border-slate-800 pb-2">
+                <span class="font-bold text-emerald-400 text-sm">15B. UI Form Pendaftaran Akun Pelajar Baru oleh Admin</span><span>1440px Desktop</span>
+            </div>
+            <div class="w-[1440px] bg-[#f8f6f0] text-slate-800 rounded-3xl border border-slate-300 shadow-2xl flex overflow-hidden">
+                <!-- ADMIN SIDEBAR -->
+                <div class="w-64 bg-white text-slate-700 p-5 border-r border-slate-200 flex flex-col justify-between flex-shrink-0">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2.5 px-2">
+                            <span class="text-2xl">🎓</span>
+                            <h3 class="font-black text-xl tracking-tight text-[#0d3b2e]">Basa<span class="text-amber-700">Kula</span></h3>
+                        </div>
+                        <nav class="space-y-1.5 text-xs font-bold">
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">📊 Dashboard Admin</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">👨‍🏫 Kelola Pengajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0d3b2e] text-white shadow-xs">🎓 Kelola Pelajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🏫 Kelola Ruang Kelas</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🕒 Log Aktivitas</a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- ADMIN MAIN FORM AREA -->
+                <div class="flex-1 p-6 space-y-6 bg-[#f8f6f0]">
+                    <!-- TOP HEADER CARD -->
+                    <div class="bg-white px-6 py-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex justify-between items-center">
+                        <div class="flex items-center gap-4">
+                            <button class="p-2 rounded-xl bg-slate-50 border text-slate-600 text-sm font-bold">☰</button>
+                            <div class="text-xs text-slate-500 font-semibold">
+                                Home / Kelola Pelajar / <span class="text-slate-900 font-extrabold">Form Pendaftaran Akun Pelajar Baru</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORM CARD CONTAINER -->
+                    <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm max-w-4xl space-y-6">
+                        <div class="flex justify-between items-center border-b pb-4">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-slate-900">Pendaftaran Akun Pelajar Baru</h3>
+                                <p class="text-xs text-slate-500 mt-1">Daftarkan akun Pelajar (Siswa) dengan sistem otomatis pembuatan Kode Pelajar.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-[#0d3b2e] text-white text-xs font-bold px-4 py-2 rounded-xl">Role: Pelajar</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-5 text-xs">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Nama Lengkap Pelajar</label>
+                                <input type="text" value="Budi Santoso" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Alamat Email Pelajar</label>
+                                <input type="email" value="budi.santoso@sekolah.sch.id" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Jenjang Kelas Pelajar</label>
+                                <input type="text" value="SMA Kelas 10" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Nomor Telepon Orang Tua / Wali</label>
+                                <input type="text" value="0813-9876-5432" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Kata Sandi Default (Password)</label>
+                                <input type="password" value="••••••••••••" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Kode Unik Pelajar (Auto-Generated)</label>
+                                <input type="text" value="277052601" readonly class="w-full p-3.5 bg-emerald-50 border border-emerald-300 font-black text-emerald-900 rounded-xl text-xs font-mono">
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t flex justify-end gap-3">
+                            <button class="px-5 py-3 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs border">Batal</button>
+                            <button class="px-6 py-3 bg-[#0d3b2e] text-white font-extrabold rounded-xl text-xs shadow-md">💾 Simpan & Daftarkan Pelajar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15C. FORM PENDAFTARAN AKUN ADMIN BARU (ADMIN PANEL) -->
+        <section class="space-y-3">
+            <div class="flex justify-between text-xs font-mono text-slate-400 border-b border-slate-800 pb-2">
+                <span class="font-bold text-emerald-400 text-sm">15C. UI Form Pendaftaran Akun Admin Baru</span><span>1440px Desktop</span>
+            </div>
+            <div class="w-[1440px] bg-[#f8f6f0] text-slate-800 rounded-3xl border border-slate-300 shadow-2xl flex overflow-hidden">
+                <!-- ADMIN SIDEBAR -->
+                <div class="w-64 bg-white text-slate-700 p-5 border-r border-slate-200 flex flex-col justify-between flex-shrink-0">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2.5 px-2">
+                            <span class="text-2xl">🎓</span>
+                            <h3 class="font-black text-xl tracking-tight text-[#0d3b2e]">Basa<span class="text-amber-700">Kula</span></h3>
+                        </div>
+                        <nav class="space-y-1.5 text-xs font-bold">
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0d3b2e] text-white shadow-xs">📊 Dashboard Admin</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">👨‍🏫 Kelola Pengajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🎓 Kelola Pelajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🏫 Kelola Ruang Kelas</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🕒 Log Aktivitas</a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- ADMIN MAIN FORM AREA -->
+                <div class="flex-1 p-6 space-y-6 bg-[#f8f6f0]">
+                    <!-- TOP HEADER CARD -->
+                    <div class="bg-white px-6 py-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex justify-between items-center">
+                        <div class="flex items-center gap-4">
+                            <button class="p-2 rounded-xl bg-slate-50 border text-slate-600 text-sm font-bold">☰</button>
+                            <div class="text-xs text-slate-500 font-semibold">
+                                Home / Dashboard Admin / <span class="text-slate-900 font-extrabold">Form Pendaftaran Akun Admin Baru</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORM CARD CONTAINER -->
+                    <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm max-w-4xl space-y-6">
+                        <div class="flex justify-between items-center border-b pb-4">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-slate-900">Pendaftaran Akun Admin Baru</h3>
+                                <p class="text-xs text-slate-500 mt-1">Daftarkan akun Administrator baru untuk pengelolaan sistem BasaKula.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-[#0d3b2e] text-white text-xs font-bold px-4 py-2 rounded-xl">Role: Admin</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-5 text-xs">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Nama Lengkap Admin</label>
+                                <input type="text" value="Hendra Wijaya, S.Kom." class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Alamat Email Admin</label>
+                                <input type="email" value="admin.hendra@basakula.id" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Nomor Telepon Admin</label>
+                                <input type="text" value="0811-2233-4455" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Hak Akses Sistem</label>
+                                <input type="text" value="Super Administrator" readonly class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Kata Sandi Default (Password)</label>
+                                <input type="password" value="••••••••••••" class="w-full p-3.5 bg-slate-50 border rounded-xl font-medium text-slate-800 text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Kode Unik Admin (Auto-Generated)</label>
+                                <input type="text" value="ADM-002" readonly class="w-full p-3.5 bg-emerald-50 border border-emerald-300 font-black text-emerald-900 rounded-xl text-xs font-mono">
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t flex justify-end gap-3">
+                            <button class="px-5 py-3 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs border">Batal</button>
+                            <button class="px-6 py-3 bg-[#0d3b2e] text-white font-extrabold rounded-xl text-xs shadow-md">💾 Simpan & Daftarkan Admin</button>
                         </div>
                     </div>
                 </div>
@@ -1595,6 +1761,7 @@
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">📊 Dashboard Admin</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0d3b2e] text-white shadow-xs">👨‍🏫 Kelola Pengajar</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🎓 Kelola Pelajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🏫 Kelola Ruang Kelas</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🕒 Log Aktivitas</a>
                         </nav>
                     </div>
@@ -1702,6 +1869,7 @@
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">📊 Dashboard Admin</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">👨‍🏫 Kelola Pengajar</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0d3b2e] text-white shadow-xs">🎓 Kelola Pelajar</a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🏫 Kelola Ruang Kelas</a>
                             <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100">🕒 Log Aktivitas</a>
                         </nav>
                     </div>

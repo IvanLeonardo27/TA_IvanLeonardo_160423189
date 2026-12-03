@@ -1,0 +1,167 @@
+{
+  "id": "bb9fc184-6dc8-4d23-85a9-22caf98c5c14",
+  "version": "2.0",
+  "name": "Latihan Login",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "506f5aee-a1a7-4111-a996-efb01478ea13",
+      "name": "TC-001_Login_Valid",
+      "commands": [
+        {
+          "id": "22598e1e-177d-4bc8-b7af-8404014363d6",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7894ac73-ac23-456e-afb0-4df7478bc6df",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "53f84c50-fc60-4ecc-9a20-492efa1f5812",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "02338228-2101-4498-b853-703f9197fe3c",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "5f57bda6-bc97-443b-a150-6b55483d3e1f",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.success",
+          "targets": [
+            [
+              "css=.flash.success",
+              ""
+            ]
+          ],
+          "value": "You logged into a secure area!"
+        }
+      ]
+    },
+    {
+      "id": "bb78baee-e022-478d-8702-9eb03f4b2891",
+      "name": "TC-002_Login_Invalid",
+      "commands": [
+        {
+          "id": "7110f28a-c45b-4724-a5d2-705e9b31b0ef",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "aa6beb06-9d95-48ca-87f9-db433db5f9c4",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "51d122c7-1c27-47f6-aa4a-eb3aa174bce2",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "wrongpassword"
+        },
+        {
+          "id": "7665a82e-1ea4-4a41-8bf6-9caf16fa7b19",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "084f692a-b29c-497c-a7ac-1f19dcb2c689",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your password is invalid!"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "231c1762-7ae6-43ca-9fc9-f88efdd82760",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "506f5aee-a1a7-4111-a996-efb01478ea13",
+        "bb78baee-e022-478d-8702-9eb03f4b2891"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

@@ -1,0 +1,259 @@
+{
+  "id": "1b5fcfef-d58e-4d32-a1ce-67c46a893f2b",
+  "version": "2.0",
+  "name": "Latihan_Checkbox",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "e3eac312-14ec-4ea7-9244-3692762a4509",
+      "name": "TC-CHK-001_Centang_Checkbox_Pertama",
+      "commands": [
+        {
+          "id": "61fab2cc-ad9a-4400-b832-7ffa0553b95b",
+          "comment": "",
+          "command": "open",
+          "target": "/checkboxes",
+          "targets": [
+            [
+              "/checkboxes",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3f24830e-7284-430f-b654-61666d43a531",
+          "comment": "",
+          "command": "check",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "29666600-95c0-4794-a56a-ccbbfcd6f13a",
+          "comment": "",
+          "command": "assertChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "475daffc-fdfa-4728-a001-8d31d6b926b1",
+      "name": "TC-CHK-002_Uncheck_Checkbox_Kedua",
+      "commands": [
+        {
+          "id": "8d512a5b-b6c9-44e1-a19f-75121e923f7a",
+          "comment": "",
+          "command": "open",
+          "target": "/checkboxes",
+          "targets": [
+            [
+              "/checkboxes",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b4bcc73f-d1a5-435d-aecb-ba87dfc0c012",
+          "comment": "",
+          "command": "uncheck",
+          "target": "css=input[type='checkbox']:nth-of-type(2)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(2)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1b267f4d-79fa-4ab3-b78a-935ff06c9bf4",
+          "comment": "",
+          "command": "assertNotChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(2)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(2)",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "a483944f-74dc-4c2f-aeea-d14ae6f6808b",
+      "name": "TC-CHK-003_Toggle_Checkbox",
+      "commands": [
+        {
+          "id": "33e6491e-d356-4da9-9a67-e6fe27c162cd",
+          "comment": "",
+          "command": "open",
+          "target": "/checkboxes",
+          "targets": [
+            [
+              "/checkboxes",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "be1c5b02-2e2d-421e-9af2-2894762693ec",
+          "comment": "",
+          "command": "check",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a895891c-0848-4fc3-a827-29d51b7e9477",
+          "comment": "",
+          "command": "assertChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "21a99559-00f1-4e10-85c8-a8cfcb1d3467",
+          "comment": "",
+          "command": "uncheck",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "79e3fb67-7e84-49b8-863d-5c3d619deb0a",
+          "comment": "",
+          "command": "assertNotChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b238861b-6396-4c5d-84f4-c2c9f03b2a11",
+          "comment": "",
+          "command": "check",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "957c3bad-3626-43c1-b712-8083f096e57d",
+          "comment": "",
+          "command": "assertChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "dd22695b-5992-4fa6-852e-584f9a4b94df",
+      "name": "TC-CHK-004_Verifikasi_State_Awal",
+      "commands": [
+        {
+          "id": "a0ec3888-702b-4226-98fa-d6196e96dc45",
+          "comment": "",
+          "command": "open",
+          "target": "/checkboxes",
+          "targets": [
+            [
+              "/checkboxes",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "42858157-001b-4a3f-8df2-526b739b3488",
+          "comment": "",
+          "command": "assertNotChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(1)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(1)",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "824069c3-87c6-43a9-b5bb-4bc47d97f47c",
+          "comment": "",
+          "command": "assertChecked",
+          "target": "css=input[type='checkbox']:nth-of-type(2)",
+          "targets": [
+            [
+              "css=input[type='checkbox']:nth-of-type(2)",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "22a357fc-8752-46c3-976b-b5ab2e36c129",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "e3eac312-14ec-4ea7-9244-3692762a4509",
+        "475daffc-fdfa-4728-a001-8d31d6b926b1",
+        "a483944f-74dc-4c2f-aeea-d14ae6f6808b",
+        "dd22695b-5992-4fa6-852e-584f9a4b94df"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

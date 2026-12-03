@@ -1,0 +1,611 @@
+{
+  "id": "4de8dae0-5f22-4c77-8a9f-d0006c35a2e0",
+  "version": "2.0",
+  "name": "Latihan_Login_Lengkap",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "cb002143-cc13-421b-81a4-3d7bea5a4c35",
+      "name": "TC-LGN-001_Login_Valid",
+      "commands": [
+        {
+          "id": "da1be385-64a8-4b6c-b2cc-24ac84940323",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c06c42b5-b8ac-450d-a33b-20128be000ee",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "0ccabe7e-e134-4cd8-93f2-a4d110b075a5",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "2fa4dc8b-50c9-44eb-97de-3c3516e1bb09",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "42ce0ebb-6c07-47e5-8374-c221dfd6fbe2",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6ae8b2fc-5fed-467b-989f-24e740013ee1",
+          "comment": "",
+          "command": "assertTitle",
+          "target": "The Internet",
+          "targets": [
+            [
+              "The Internet",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2a6fb6bf-6213-4329-8f8c-e223e0dc7a22",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.success",
+          "targets": [
+            [
+              "css=.flash.success",
+              ""
+            ]
+          ],
+          "value": "You logged into a secure area!"
+        },
+        {
+          "id": "c8691e9c-64e3-4650-9527-cf8701861d77",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.button.secondary",
+          "targets": [
+            [
+              "css=.button.secondary",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "21ea3c95-7583-4c2a-9d42-3a7d16421773",
+      "name": "TC-LGN-002_Password_Salah",
+      "commands": [
+        {
+          "id": "06046c80-8690-4cfa-93f9-30dd5af56e9a",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "57320fd6-fbe4-4077-80ca-e04232d59dfc",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "34214b6c-ffab-4f05-8a64-df67e8dc4d55",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "wrongpass"
+        },
+        {
+          "id": "ce943f0d-71a2-4a7a-9f75-355adc658a7f",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "516e5feb-1fee-4557-b42d-a634ea74ee3a",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7503acdd-deef-4e6a-86d9-efa6a06fecf9",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your password is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "c688cf91-3110-4600-87f8-23932c2a8c46",
+      "name": "TC-LGN-003_Username_Salah",
+      "commands": [
+        {
+          "id": "b770d4bc-1b89-4895-acd2-0ce61bb9ea01",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "419368ae-8e94-426f-9324-fdf53ac38f5a",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "wronguser"
+        },
+        {
+          "id": "fc2d5fff-30a4-4964-ab84-59d6291c5daa",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "adfd9fa0-0713-4fc3-9523-af245376a824",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "325f72b7-8662-4a8b-b28d-5baa37f0248c",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a3076a9a-ec3b-40b2-915c-f4aa17c68643",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your username is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "3e523093-2c85-410c-a2d2-8b0029c2b9ec",
+      "name": "TC-LGN-004_Username_Kosong",
+      "commands": [
+        {
+          "id": "12108a13-e998-44a1-8edd-4fc35d55c257",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "66039f8b-3245-4fe2-a959-bcb4498a56f1",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f730384b-cb57-4f4c-b976-2af448ebc362",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "d992f4cd-6ec6-41c8-8586-f88041516079",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "fb3543ad-4bdf-414a-9ed5-e3f29eb3de25",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "643a661c-03d3-4a13-a158-b42b3f2cc09e",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your username is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "d53f349d-3b41-4a3f-b10e-6ff9557c8af3",
+      "name": "TC-LGN-005_Password_Kosong",
+      "commands": [
+        {
+          "id": "5da54370-2c6e-4185-a29c-fcc49df86d89",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "15bebdc5-df5a-4626-8e04-388d6b095e48",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "d212fdf2-f6ff-49f7-bb78-ed8207f0c8a4",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "751647f6-c0fc-4477-9782-d04d8b15c057",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f607655b-543f-403c-bc02-399b550f1cf4",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "98222bdd-0590-4cd5-8ebb-a86774d35aa7",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.error",
+          "targets": [
+            [
+              "css=.flash.error",
+              ""
+            ]
+          ],
+          "value": "Your password is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "6eafef54-8c2b-4cfe-9d59-19a5a6053513",
+      "name": "TC-LGN-006_Logout_Setelah_Login",
+      "commands": [
+        {
+          "id": "78bb86bd-39a5-4532-951b-a893b27180b1",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [
+            [
+              "/login",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8e0cd12c-9b5b-479d-85ac-ffaf2b90b61c",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": "tomsmith"
+        },
+        {
+          "id": "389c8544-101c-4cd7-a7fc-7ff2c3b92a0f",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              ""
+            ]
+          ],
+          "value": "SuperSecretPassword!"
+        },
+        {
+          "id": "b85dc3bc-6405-4851-bbaf-81a8787472b4",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type='submit']",
+          "targets": [
+            [
+              "css=button[type='submit']",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6b8f167f-50f1-41f2-bcf7-50c338c0994b",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a6d4c7dd-aa4a-4ebc-97ac-1a7e6d31ab41",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.button.secondary",
+          "targets": [
+            [
+              "css=.button.secondary",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "fc29912d-5563-4081-a02a-848a9216a33e",
+          "comment": "",
+          "command": "click",
+          "target": "css=.button.secondary",
+          "targets": [
+            [
+              "css=.button.secondary",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "4f8ed398-f150-4d1a-903d-f71ba1cbed06",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [
+            [
+              "500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ca55acce-76bc-4048-bb2d-7a7ae22d36e5",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.flash.success",
+          "targets": [
+            [
+              "css=.flash.success",
+              ""
+            ]
+          ],
+          "value": "You logged out of the secure area!"
+        },
+        {
+          "id": "84ef29eb-3387-4ee8-8440-fbddcbb118ba",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "90f213d1-face-4fc0-a68e-9ad6aea645b5",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "cb002143-cc13-421b-81a4-3d7bea5a4c35",
+        "21ea3c95-7583-4c2a-9d42-3a7d16421773",
+        "c688cf91-3110-4600-87f8-23932c2a8c46",
+        "3e523093-2c85-410c-a2d2-8b0029c2b9ec",
+        "d53f349d-3b41-4a3f-b10e-6ff9557c8af3",
+        "6eafef54-8c2b-4cfe-9d59-19a5a6053513"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

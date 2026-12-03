@@ -1,0 +1,274 @@
+{
+  "id": "cb1503fd-3a0b-4491-9bea-2207f16e3eac",
+  "version": "2.0",
+  "name": "Latihan_Navigasi",
+  "url": "https://the-internet.herokuapp.com",
+  "tests": [
+    {
+      "id": "98ff686b-1f7e-4fa5-aae0-39f83e83471c",
+      "name": "TC-NAV-001_Navigasi_Form_Authentication",
+      "commands": [
+        {
+          "id": "b5c667f9-9b86-4d17-9d03-bc35f0133466",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [
+            [
+              "/",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f790fc6a-49dd-4bcf-a92d-c3da1224bda2",
+          "comment": "",
+          "command": "click",
+          "target": "link=Form Authentication",
+          "targets": [
+            [
+              "link=Form Authentication",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "36e57c14-be21-421f-884a-a6fd2174bf2a",
+          "comment": "",
+          "command": "assertTitle",
+          "target": "The Internet",
+          "targets": [
+            [
+              "The Internet",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "bf359d4b-c952-4407-abf2-f013cc758d7f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "3c868247-2203-4d48-a8f9-6fc757133fc6",
+      "name": "TC-NAV-002_Navigasi_Checkboxes",
+      "commands": [
+        {
+          "id": "ad75d184-c2da-40ff-b986-e2d087df7fb3",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [
+            [
+              "/",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "470d0740-2266-4f77-916f-4d2ac1acc8d2",
+          "comment": "",
+          "command": "click",
+          "target": "link=Checkboxes",
+          "targets": [
+            [
+              "link=Checkboxes",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ac1d516d-2f81-453f-b1e2-18c72658d1f1",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=input[type='checkbox']",
+          "targets": [
+            [
+              "css=input[type='checkbox']",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "540f0a95-590b-416f-a2f5-ac678465ee04",
+      "name": "TC-NAV-003_Navigasi_Dropdown",
+      "commands": [
+        {
+          "id": "93e94343-006d-48a2-88c3-403f6fb723b6",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [
+            [
+              "/",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6105c5ba-9b93-492b-b550-564813fd2d1d",
+          "comment": "",
+          "command": "click",
+          "target": "link=Dropdown",
+          "targets": [
+            [
+              "link=Dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "babf91f0-c1ac-48e3-9099-eb32fa6685a0",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=dropdown",
+          "targets": [
+            [
+              "id=dropdown",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "cdb67abb-5a28-4cb5-a444-def50bb8bd03",
+      "name": "TC-NAV-004_Verifikasi_Judul_Halaman",
+      "commands": [
+        {
+          "id": "d1109736-c8f5-42d8-a188-783293e68f96",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [
+            [
+              "/",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "eeb0df53-f4bb-460c-8fdf-8c1b0389d872",
+          "comment": "",
+          "command": "assertTitle",
+          "target": "The Internet",
+          "targets": [
+            [
+              "The Internet",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "af23b25a-56a5-42db-9bee-192be9a26d46",
+      "name": "TC-NAV-005_Navigasi_Back",
+      "commands": [
+        {
+          "id": "743e4110-d96f-44e5-94e9-80219ba641f9",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [
+            [
+              "/",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8fff1ca6-724d-4696-a267-01b155ae2ed3",
+          "comment": "",
+          "command": "click",
+          "target": "link=Form Authentication",
+          "targets": [
+            [
+              "link=Form Authentication",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "4af84890-bf4f-40ae-b9d4-a6816fe6c1bb",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7a5dd55c-530c-4de8-b967-b2ae73d47878",
+          "comment": "",
+          "command": "goBack",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1d562668-999e-4fe4-8ba4-ababc51552b2",
+          "comment": "",
+          "command": "assertTitle",
+          "target": "The Internet",
+          "targets": [
+            [
+              "The Internet",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "33651464-416e-452b-8245-75bac1d65d24",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "98ff686b-1f7e-4fa5-aae0-39f83e83471c",
+        "3c868247-2203-4d48-a8f9-6fc757133fc6",
+        "540f0a95-590b-416f-a2f5-ac678465ee04",
+        "cdb67abb-5a28-4cb5-a444-def50bb8bd03",
+        "af23b25a-56a5-42db-9bee-192be9a26d46"
+      ]
+    }
+  ],
+  "urls": [
+    "https://the-internet.herokuapp.com"
+  ],
+  "plugins": []
+}

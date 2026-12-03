@@ -14,10 +14,14 @@ class CustomerTranslateController extends Controller
     public function __invoke(Request $request)
     {
         $data = $request->validate([
-            'text'    => ['required', 'string', 'max:2000'],
+            'text'    => ['required', 'string', 'min:1', 'max:2000'],
             'source'  => ['nullable', 'string', 'max:10'],
             'target'  => ['nullable', 'string', 'max:10'],
             'dialect' => ['nullable', 'string', 'in:ngoko,krama'],
+        ],
+        [
+            'text.required' => 'Teks terjemahan tidak boleh kosong.',
+            'text.max'      => 'Teks terjemahan maksimal :max karakter.',
         ]);
 
         $source    = $data['source'] ?? 'id';

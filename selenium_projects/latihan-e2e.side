@@ -1,0 +1,356 @@
+{
+  "id": "5639b7d9-8b76-49b6-aee8-27aaf7bce41f",
+  "version": "2.0",
+  "name": "Latihan_E2E",
+  "url": "https://demo.guru99.com",
+  "tests": [
+    {
+      "id": "1d53a6d6-1363-411c-ae3f-78ddc2b52f4a",
+      "name": "TC-E2E-001_Registrasi_User_Baru",
+      "commands": [
+        {
+          "id": "753497df-7022-4c2a-8c7a-d7f6666cdc5a",
+          "comment": "",
+          "command": "open",
+          "target": "/test/newtours/register.php",
+          "targets": [
+            [
+              "/test/newtours/register.php",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ec1e0030-03aa-4859-a2f9-5966a63eedf0",
+          "comment": "",
+          "command": "type",
+          "target": "name=firstName",
+          "targets": [
+            [
+              "name=firstName",
+              ""
+            ]
+          ],
+          "value": "John"
+        },
+        {
+          "id": "be03746c-5624-4ac5-8365-4763c2b270a6",
+          "comment": "",
+          "command": "type",
+          "target": "name=lastName",
+          "targets": [
+            [
+              "name=lastName",
+              ""
+            ]
+          ],
+          "value": "Doe"
+        },
+        {
+          "id": "ddb9e284-58a0-4469-96f2-589f46a15911",
+          "comment": "",
+          "command": "type",
+          "target": "name=phone",
+          "targets": [
+            [
+              "name=phone",
+              ""
+            ]
+          ],
+          "value": "08123456789"
+        },
+        {
+          "id": "372a8b25-06c0-4774-a9d2-5feba0139754",
+          "comment": "",
+          "command": "type",
+          "target": "name=userName",
+          "targets": [
+            [
+              "name=userName",
+              ""
+            ]
+          ],
+          "value": "johndoe@example.com"
+        },
+        {
+          "id": "88383b87-6179-42a7-abcf-382d5408696d",
+          "comment": "",
+          "command": "type",
+          "target": "name=address1",
+          "targets": [
+            [
+              "name=address1",
+              ""
+            ]
+          ],
+          "value": "Jl. Contoh No. 1"
+        },
+        {
+          "id": "14c82ff0-a0f2-4efb-b6e4-a35db95487df",
+          "comment": "",
+          "command": "type",
+          "target": "name=city",
+          "targets": [
+            [
+              "name=city",
+              ""
+            ]
+          ],
+          "value": "Jakarta"
+        },
+        {
+          "id": "2688eec1-b723-4e90-bc35-ef0cf271b5f4",
+          "comment": "",
+          "command": "type",
+          "target": "name=state",
+          "targets": [
+            [
+              "name=state",
+              ""
+            ]
+          ],
+          "value": "DKI Jakarta"
+        },
+        {
+          "id": "c572522c-c120-4248-b031-0ddf5b0f8044",
+          "comment": "",
+          "command": "type",
+          "target": "name=postalCode",
+          "targets": [
+            [
+              "name=postalCode",
+              ""
+            ]
+          ],
+          "value": "12345"
+        },
+        {
+          "id": "e91a9a10-2c65-4603-8ad9-32817da7cf8a",
+          "comment": "",
+          "command": "type",
+          "target": "name=email",
+          "targets": [
+            [
+              "name=email",
+              ""
+            ]
+          ],
+          "value": "johndoe123"
+        },
+        {
+          "id": "442648ae-3c49-4663-b2c9-ed090652b582",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [
+            [
+              "name=password",
+              ""
+            ]
+          ],
+          "value": "Password123!"
+        },
+        {
+          "id": "18744c7f-9826-4d10-bfce-82fe1f501d7f",
+          "comment": "",
+          "command": "type",
+          "target": "name=confirmPassword",
+          "targets": [
+            [
+              "name=confirmPassword",
+              ""
+            ]
+          ],
+          "value": "Password123!"
+        },
+        {
+          "id": "aebc32a1-bc6e-43c3-bf91-fb8b73eecab7",
+          "comment": "",
+          "command": "click",
+          "target": "name=submit",
+          "targets": [
+            [
+              "name=submit",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "fe32602b-4fb4-45d7-b3ee-2d15aacf2a17",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [
+            [
+              "1500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "68064080-b0c8-41ab-9659-5233175ff294",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=body",
+          "targets": [
+            [
+              "css=body",
+              ""
+            ]
+          ],
+          "value": "Note: Your user name is johndoe123."
+        }
+      ]
+    },
+    {
+      "id": "7fdeb627-c7c3-4152-8915-eb8dcbc22921",
+      "name": "TC-E2E-002_Login_Akun_Baru",
+      "commands": [
+        {
+          "id": "9c113f8b-369b-4c51-8d7f-b3c8abf649a0",
+          "comment": "",
+          "command": "open",
+          "target": "/test/newtours/login.php",
+          "targets": [
+            [
+              "/test/newtours/login.php",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a0e597fa-d927-4753-a477-50839f2b05ee",
+          "comment": "",
+          "command": "type",
+          "target": "name=userName",
+          "targets": [
+            [
+              "name=userName",
+              ""
+            ]
+          ],
+          "value": "johndoe123"
+        },
+        {
+          "id": "8003b1d6-3e17-4012-8925-31e9f4bbe2d1",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [
+            [
+              "name=password",
+              ""
+            ]
+          ],
+          "value": "Password123!"
+        },
+        {
+          "id": "4af9789f-1af5-4669-842c-9e3227e2f71b",
+          "comment": "",
+          "command": "click",
+          "target": "name=submit",
+          "targets": [
+            [
+              "name=submit",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6167086f-ade6-4aa5-bf46-e11aaae43dbb",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [
+            [
+              "1500",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2f8b729d-dab7-47a0-b195-cda6c12e8d81",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=body",
+          "targets": [
+            [
+              "css=body",
+              ""
+            ]
+          ],
+          "value": "Login Successfully"
+        }
+      ]
+    },
+    {
+      "id": "f8823657-5b50-4e89-ba75-21845b0b67d9",
+      "name": "TC-E2E-003_Logout",
+      "commands": [
+        {
+          "id": "d8402902-09e7-4b9f-a2a9-612e008886bd",
+          "comment": "",
+          "command": "click",
+          "target": "link=SIGN-OFF",
+          "targets": [
+            [
+              "link=SIGN-OFF",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f4ae9ea3-a630-4c1b-b218-869de53b501b",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [
+            [
+              "1000",
+              ""
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "d56caf56-4591-4e57-b49b-bfbcfc55ab2d",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "name=userName",
+          "targets": [
+            [
+              "name=userName",
+              ""
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "14164f5b-1925-4e76-9c1e-f1cdec4e69fa",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "1d53a6d6-1363-411c-ae3f-78ddc2b52f4a",
+        "7fdeb627-c7c3-4152-8915-eb8dcbc22921",
+        "f8823657-5b50-4e89-ba75-21845b0b67d9"
+      ]
+    }
+  ],
+  "urls": [
+    "https://demo.guru99.com"
+  ],
+  "plugins": []
+}

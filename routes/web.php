@@ -62,6 +62,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/student/bookmarks', [\App\Http\Controllers\Student\BookmarkController::class, 'index'])->name('student.bookmarks.index');
 });
 
+Route::get('/sekolah', [\App\Http\Controllers\Teacher\SekolahController::class, 'index'])->name('sekolah.index');
+Route::get('/tampilsekolah', [\App\Http\Controllers\Teacher\SekolahController::class, 'tampil'])->name('sekolah.tampil');
+Route::get('/sekolah', [\App\Http\Controllers\Teacher\SekolahController::class, 'index'])->name('sekolah.index');
+Route::post('/sekolah', [\App\Http\Controllers\Teacher\SekolahController::class, 'store'])->name('sekolah.store');
+Route::put('/sekolah/{sekolah}', [\App\Http\Controllers\Teacher\SekolahController::class, 'update'])->name('sekolah.update');
+Route::delete('/sekolah/{sekolah}', [\App\Http\Controllers\Teacher\SekolahController::class, 'destroy'])->name('sekolah.destroy');
+
+
+
+Route::get('/group', [\App\Http\Controllers\Student\GroupController::class, 'index'])->name('group.index');
+Route::get('/tampilGroup', [\App\Http\Controllers\Student\GroupController::class, 'tampil'])->name('group.tampil');
+Route::post('/group', [\App\Http\Controllers\Student\GroupController::class, 'store'])->name('group.store');
+Route::put('/group/{group}', [\App\Http\Controllers\Student\GroupController::class, 'update'])->name('group.update');
+Route::delete('/group/{group}', [\App\Http\Controllers\Student\GroupController::class, 'destroy'])->name('group.destroy');
+
 // Rute Kelas untuk Pengajar (Teacher)
 Route::middleware(['auth'])->prefix('teacher/classroom')->name('teacher.classroom.')->group(function () {
     Route::get('/', [TeacherClassroomController::class, 'index'])->name('index');
@@ -78,6 +93,7 @@ Route::middleware(['auth'])->prefix('teacher/classroom')->name('teacher.classroo
     Route::delete('/{classroom}/members/{user}', [TeacherClassroomController::class, 'removeMember'])->name('member.remove');
     Route::post('/{classroom}/members', [TeacherClassroomController::class, 'addMember'])->name('member.add');
     Route::post('/submissions/{submission}/grade', [TeacherClassroomController::class, 'gradeSubmission'])->name('submission.grade');
+    
 
     // Post & Assignments & Quiz Export / Preview
     Route::get('/{classroom}/posts/create', [TeacherClassroomPostController::class, 'create'])->name('post.create');

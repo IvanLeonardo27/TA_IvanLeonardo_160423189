@@ -36,6 +36,8 @@ class ClassroomController extends Controller
     {
         Gate::authorize('create', Classroom::class);
         return view('teacher.classroom.create');
+
+        
     }
 
     /** Simpan kelas baru */

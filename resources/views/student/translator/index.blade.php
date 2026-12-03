@@ -306,7 +306,6 @@
             });
         }
 
-
         // Dialect Option Change Event
         dialectOptions.forEach(opt => {
             opt.addEventListener('change', function() {
@@ -390,6 +389,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 body: JSON.stringify({
@@ -413,7 +413,7 @@
             .catch(err => {
                 loadingSpinner.classList.add('d-none');
                 resultOutputContainer.style.opacity = '1';
-                console.error('Translation error:', err);
+                resultText.value = 'Mohon maaf: Gagal menghubungi layanan penerjemah. Silakan coba lagi.';
             });
         }
 
